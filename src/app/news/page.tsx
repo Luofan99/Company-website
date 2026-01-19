@@ -1,29 +1,29 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Tag } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { NEWS_DATA } from "@/lib/news-data";
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import { NEWS_DATA } from '@/lib/news-data';
 
 export default function NewsPage() {
   return (
     <main className="min-h-screen flex flex-col bg-slate-950">
       <Navbar />
-      
+
       {/* Header */}
       <section className="pt-32 pb-16 relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[100px] -z-10" />
         <div className="container mx-auto px-4 text-center">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold mb-6"
           >
             行业资讯 & 洞察
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -61,18 +61,16 @@ export default function NewsPage() {
                       {article.readTime}
                     </span>
                   </div>
-                  
+
                   <h2 className="text-2xl font-bold mb-4 group-hover:text-cyan-400 transition-colors">
-                    <Link href={`/news/${article.id}`}>
-                      {article.title}
-                    </Link>
+                    <Link href={`/news/${article.id}`}>{article.title}</Link>
                   </h2>
-                  
+
                   <p className="text-slate-400 mb-6 line-clamp-3 leading-relaxed">
                     {article.excerpt}
                   </p>
-                  
-                  <Link 
+
+                  <Link
                     href={`/news/${article.id}`}
                     className="inline-flex items-center gap-2 text-cyan-500 font-medium hover:gap-3 transition-all"
                   >

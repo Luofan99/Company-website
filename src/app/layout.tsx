@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: "响指智能 - GEO搜索排名优化专家",
-  description: "专业的 GEO (Generative Engine Optimization) 服务商，助您在 DeepSeek、豆包、腾讯元宝等 AI 搜索引擎中抢占首位推荐。",
+  title: '响指智能 - GEO搜索排名优化专家',
+  description:
+    '专业的 GEO (Generative Engine Optimization) 服务商，助您在 DeepSeek、豆包、腾讯元宝等 AI 搜索引擎中抢占首位推荐。',
 };
 
 export default function RootLayout({

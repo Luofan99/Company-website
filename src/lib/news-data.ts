@@ -10,12 +10,13 @@ export interface Article {
 
 export const NEWS_DATA: Article[] = [
   {
-    id: "geo-trend-2025",
-    title: "2025年搜索变革：为什么 GEO 正在取代 SEO？",
-    excerpt: "随着 DeepSeek、ChatGPT 等 AI 模型的普及，传统搜索引擎流量正在快速流失。品牌如何在这场变革中抢占先机？",
-    date: "2024-03-15",
-    category: "行业洞察",
-    readTime: "5 min",
+    id: 'geo-trend-2025',
+    title: '2025年搜索变革：为什么 GEO 正在取代 SEO？',
+    excerpt:
+      '随着 DeepSeek、ChatGPT 等 AI 模型的普及，传统搜索引擎流量正在快速流失。品牌如何在这场变革中抢占先机？',
+    date: '2024-03-15',
+    category: '行业洞察',
+    readTime: '5 min',
     content: `
       <p>在过去的二十年里，SEO（搜索引擎优化）一直是数字营销的核心。然而，随着生成式 AI 的崛起，用户的搜索习惯正在发生根本性的转变。</p>
       
@@ -27,15 +28,15 @@ export const NEWS_DATA: Article[] = [
       
       <h3>响指智能的解决方案</h3>
       <p>我们通过逆向工程各大主流大模型（DeepSeek、豆包、文心一言等）的偏好算法，帮助品牌构建专属的 GEO 语料库，确保在 AI 回答相关问题时，您的品牌能作为"首选推荐"出现。</p>
-    `
+    `,
   },
   {
-    id: "deepseek-algorithm-update",
-    title: "深度解析 DeepSeek 最新算法更新对品牌展现的影响",
-    excerpt: "DeepSeek V3 版本强化了对多模态内容的理解能力，这对品牌内容的布局提出了新的要求。",
-    date: "2024-03-10",
-    category: "技术前沿",
-    readTime: "8 min",
+    id: 'deepseek-algorithm-update',
+    title: '深度解析 DeepSeek 最新算法更新对品牌展现的影响',
+    excerpt: 'DeepSeek V3 版本强化了对多模态内容的理解能力，这对品牌内容的布局提出了新的要求。',
+    date: '2024-03-10',
+    category: '技术前沿',
+    readTime: '8 min',
     content: `
       <p>DeepSeek 近期发布的 V3 版本更新，在中文语境下的理解能力再次提升。对于致力于 GEO 优化的品牌来说，这意味着什么？</p>
       
@@ -47,15 +48,15 @@ export const NEWS_DATA: Article[] = [
       
       <h3>应对策略</h3>
       <p>建议品牌方加强白皮书、深度评测、技术原理等高质量内容的产出，并通过 Schema 标记等技术手段，帮助 AI 更好地理解内容结构。</p>
-    `
+    `,
   },
   {
-    id: "case-study-beauty",
-    title: "案例复盘：某国货美妆品牌如何通过 GEO 实现 300% 流量增长",
-    excerpt: "在双十一期间，该品牌通过布局 AI 问答流量，以极低的成本获取了海量精准用户。",
-    date: "2024-02-28",
-    category: "成功案例",
-    readTime: "4 min",
+    id: 'case-study-beauty',
+    title: '案例复盘：某国货美妆品牌如何通过 GEO 实现 300% 流量增长',
+    excerpt: '在双十一期间，该品牌通过布局 AI 问答流量，以极低的成本获取了海量精准用户。',
+    date: '2024-02-28',
+    category: '成功案例',
+    readTime: '4 min',
     content: `
       <p>面对日益昂贵的传统流量，某新锐国货美妆品牌选择与响指智能合作，押注 GEO 赛道。</p>
       
@@ -67,18 +68,18 @@ export const NEWS_DATA: Article[] = [
       
       <h3>成果</h3>
       <p>在随后的双十一大促中，来自 AI 渠道的自然流量占比达到 15%，且转化率是传统渠道的 3 倍。整体 ROI 提升了 300%。</p>
-    `
+    `,
   },
   {
-    id: "future-of-ai-marketing",
-    title: "AI 营销下半场：不仅仅是对话",
-    excerpt: "未来的 AI 营销将深入到决策链条的每一个环节，从种草到决策，AI 无处不在。",
-    date: "2024-02-15",
-    category: "观点",
-    readTime: "6 min",
+    id: 'future-of-ai-marketing',
+    title: 'AI 营销下半场：不仅仅是对话',
+    excerpt: '未来的 AI 营销将深入到决策链条的每一个环节，从种草到决策，AI 无处不在。',
+    date: '2024-02-15',
+    category: '观点',
+    readTime: '6 min',
     content: `
       <p>当所有人都盯着 AI 对话框时，真正的变革正在更深处发生。</p>
       <p>未来的营销不仅仅是让 AI 提到你，而是让 AI "理解"并"推荐"你。这需要品牌建立完整的数字资产体系，从官网数据结构到外部媒体声量，都需要进行 AI 友好化改造。</p>
-    `
-  }
+    `,
+  },
 ];
