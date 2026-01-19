@@ -1,9 +1,9 @@
-import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { NEWS_DATA } from "@/lib/news-data";
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import { NEWS_DATA } from '@/lib/news-data';
 
 export function generateStaticParams() {
   return NEWS_DATA.map((post) => ({
@@ -11,11 +11,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function NewsDetail({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function NewsDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const article = NEWS_DATA.find((n) => n.id === id);
 
@@ -53,13 +49,11 @@ export default async function NewsDetail({
                   {article.readTime}
                 </span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-                {article.title}
-              </h1>
+              <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">{article.title}</h1>
             </header>
 
             {/* Content */}
-            <div 
+            <div
               className="prose prose-invert prose-lg max-w-none prose-headings:text-slate-100 prose-p:text-slate-300 prose-a:text-cyan-400 hover:prose-a:text-cyan-300 prose-strong:text-white"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />

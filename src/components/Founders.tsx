@@ -1,32 +1,32 @@
-"use client";
+'use client';
 
-import { motion } from "framer-motion";
-import { User } from "lucide-react";
+import { motion } from 'framer-motion';
+import { User } from 'lucide-react';
 
 const FOUNDERS = [
   {
-    role: "CEO / 联合创始人",
-    desc: "前BAT高级技术专家，深耕AI搜索领域10年。"
+    role: 'CEO / 联合创始人',
+    desc: '前BAT高级技术专家，深耕AI搜索领域10年。',
   },
   {
-    role: "CTO / 联合创始人",
-    desc: "大模型算法架构师，主导多个亿级用户AI产品研发。"
+    role: 'CTO / 联合创始人',
+    desc: '大模型算法架构师，主导多个亿级用户AI产品研发。',
   },
   {
-    role: "CMO / 联合创始人",
-    desc: "资深数字营销专家，曾操盘数个知名品牌全案营销。"
+    role: 'CMO / 联合创始人',
+    desc: '资深数字营销专家，曾操盘数个知名品牌全案营销。',
   },
   {
-    role: "COO / 联合创始人",
-    desc: "连续创业者，拥有丰富的企业服务与运营管理经验。"
-  }
+    role: 'COO / 联合创始人',
+    desc: '连续创业者，拥有丰富的企业服务与运营管理经验。',
+  },
 ];
 
 export default function Founders() {
   return (
     <section id="founders" className="py-24 relative overflow-hidden">
-       {/* Background Decoration */}
-       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-[100px] -z-10" />
+      {/* Background Decoration */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-[100px] -z-10" />
 
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
@@ -50,9 +50,7 @@ export default function Founders() {
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">联合创始人</h3>
                 <p className="text-cyan-500 text-sm font-medium mb-4">{f.role}</p>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {f.desc}
-                </p>
+                <p className="text-slate-400 text-sm leading-relaxed">{f.desc}</p>
               </div>
             </motion.div>
           ))}

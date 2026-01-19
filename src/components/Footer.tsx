@@ -6,11 +6,9 @@ export default function Footer() {
           <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-600 inline-block">
             响指智能
           </h2>
-          <p className="text-slate-500 mt-2 text-sm">
-            AI 时代的流量增长引擎
-          </p>
+          <p className="text-slate-500 mt-2 text-sm">AI 时代的流量增长引擎</p>
         </div>
-        
+
         <div className="text-slate-600 text-sm">
           <p>&copy; {new Date().getFullYear()} 响指智能科技有限公司. All rights reserved.</p>
         </div>
