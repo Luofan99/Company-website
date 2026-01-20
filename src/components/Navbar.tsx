@@ -5,6 +5,40 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
+type NavItemProps = {
+  href: string;
+  en: string;
+  zh: string;
+  className?: string;
+};
+
+function NavItem({ href, en, zh, className = '' }: NavItemProps) {
+  return (
+    <Link
+      href={href}
+      className={[
+        'group flex flex-col items-center gap-[2px]',
+        'transition-colors hover:text-cyan-400',
+        className,
+      ].join(' ')}
+    >
+      {/* English (top) */}
+      <span
+        className={[
+          'text-[11px] font-medium uppercase',
+          'tracking-[0.2em]',
+          'text-zinc-400 group-hover:text-cyan-400',
+        ].join(' ')}
+      >
+        {en}
+      </span>
+
+      {/* Chinese (bottom) */}
+      <span className="text-sm font-normal text-zinc-100 tracking-wide">{zh}</span>
+    </Link>
+  );
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -38,24 +72,29 @@ export default function Navbar() {
           <Link href="/monitor" className="hover:text-cyan-400 transition-colors">信息监测</Link>
           <Link href="/#founders" className="hover:text-cyan-400 transition-colors">核心团队</Link> */}
           {/* <Link href="/" className="hover:text-cyan-400 transition-colors">GEO优势</Link> */}
-          <Link href="/" className="hover:text-cyan-400 transition-colors">
-            服务&产品
-          </Link>
-          <Link href="/news" className="hover:text-cyan-400 transition-colors">
-            行业资讯
-          </Link>
-          <Link href="/monitor" className="hover:text-cyan-400 transition-colors">
-            信息监测
-          </Link>
-          <Link href="/about" className="hover:text-cyan-400 transition-colors">
-            关于我们
-          </Link>
-          <Link
-            href="/#calculator"
-            className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full text-white font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
-          >
-            POC测算
-          </Link>
+          <nav className="flex items-center gap-8">
+            <NavItem href="/#features" en="GEO Advantages" zh="GEO优势" />
+            <NavItem href="/servicesproducts" en="Services & Products" zh="服务 · 产品" />
+            <NavItem href="/news" en="Industry Insights" zh="行业资讯" />
+            <NavItem href="/monitor" en="Intelligence Monitor" zh="信息监测" />
+            <NavItem href="/about" en="About Us" zh="关于我们" />
+
+            {/* CTA */}
+            <Link
+              href="/#calculator"
+              className={[
+                'group relative px-6 py-2 rounded-full',
+                'bg-gradient-to-r from-cyan-500 to-blue-600',
+                'text-white hover:shadow-lg hover:shadow-cyan-500/25 transition-all',
+                'flex flex-col items-center',
+              ].join(' ')}
+            >
+              {/* <span className="text-[10px] tracking-[0.25em] uppercase opacity-80">
+                Proof of Concept
+              </span> */}
+              <span className="text-sm font-medium">POC 测算</span>
+            </Link>
+          </nav>
         </div>
       </div>
     </motion.nav>
