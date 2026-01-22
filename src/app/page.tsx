@@ -1,33 +1,11 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import Calculator from '@/components/Calculator';
-import Features from '@/components/Features';
-import Founders from '@/components/Founders';
-import Footer from '@/components/Footer';
-import { SectionReveal } from '@/components/SectionReveal';
+import { LandingPageClient } from "@/components/landing/LandingPageClient";
+import Navbar from "@/components/Navbar";
 
-export default function Home() {
+export default function Page() {
   return (
     <main className="min-h-screen flex flex-col">
       <Navbar />
-
-      <SectionReveal>
-        <Hero />
-      </SectionReveal>
-
-      <SectionReveal>
-        <Features />
-      </SectionReveal>
-
-      <SectionReveal>
-        <Calculator />
-      </SectionReveal>
-
-      <SectionReveal>
-        <Founders />
-      </SectionReveal>
-
-      <Footer />
+      <LandingPageClient />
     </main>
   );
 }
