@@ -1,250 +1,205 @@
 "use client";
 
-import { useLayoutEffect, type RefObject } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLayoutEffect } from "react";
+import { ensureGsap } from "@/lib/gsap";
 
-gsap.registerPlugin(ScrollTrigger);
-
-export function useLandingScroll(root: RefObject<HTMLDivElement | null>) {
+export function useLandingScroll(root: React.RefObject<HTMLDivElement>) {
   useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
+    if (!root.current) return;
+
+    const { gsap, ScrollTrigger } = ensureGsap();
 
     const ctx = gsap.context(() => {
-      // 统一 ScrollTrigger 默认设置（你也可以按需调）
-      ScrollTrigger.defaults({
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      });
+      // ===== Hero (Apple-style pin + parallax) =====
+      // const hero = root.current!.querySelector<HTMLElement>("[data-hero]");
+      // if (hero) {
+      //   const heroTitle = gsap.utils.toArray<HTMLElement>("[data-hero-title]");
+      //   const heroSub = gsap.utils.toArray<HTMLElement>("[data-hero-sub]");
+      //   const heroSlogan = gsap.utils.toArray<HTMLElement>("[data-hero-slogan]");
+      //   const heroOrb = gsap.utils.toArray<HTMLElement>("[data-hero-orb]");
+      //   const heroCaps = gsap.utils.toArray<HTMLElement>("[data-capability]");
 
-      const q = gsap.utils.selector(el);
-      const mm = gsap.matchMedia();
+      //   gsap
+      //     .timeline({
+      //       scrollTrigger: {
+      //         trigger: hero,
+      //         start: "top top",
+      //         end: "+=120%",
+      //         pin: true,
+      //         scrub: 1,
+      //         anticipatePin: 1,
+      //       },
+      //     })
+      //     .to(heroOrb, { scale: 1.08, rotate: 18, opacity: 0.55, ease: "none" }, 0)
+      //     .to(heroTitle, { y: -40, opacity: 0.9, ease: "none" }, 0)
+      //     .to(heroSlogan, { y: -24, opacity: 0.85, ease: "none" }, 0)
+      //     .to(heroSub, { y: -18, opacity: 0.75, ease: "none" }, 0)
+      //     .to(heroCaps, { y: -10, opacity: 0.65, ease: "none" }, 0);
+      // }
 
-      // 重要：字体/图片加载会影响布局，做一次 refresh 更稳
-      // （如果你页面没图也无所谓）
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      // // ===== About Company =====
+      // const about = root.current!.querySelector<HTMLElement>("[data-about]");
+      // if (about) {
+      //   const aboutTitle = gsap.utils.toArray<HTMLElement>("[data-about-title]");
+      //   const aboutLead = gsap.utils.toArray<HTMLElement>("[data-about-lead] > *");
+      //   const aboutCard = gsap.utils.toArray<HTMLElement>("[data-about-card]");
+      //   const aboutLines = gsap.utils.toArray<HTMLElement>("[data-about-line]");
+      //   const aboutDots = gsap.utils.toArray<HTMLElement>("[data-about-dot]");
 
-      mm.add(
-        {
-          reduce: "(prefers-reduced-motion: reduce)",
-          ok: "(prefers-reduced-motion: no-preference)",
-        },
-        (c) => {
-          const reduce = c.conditions?.reduce;
-          const cleanups: Array<() => void> = [];
+      //   gsap
+      //     .timeline({
+      //       scrollTrigger: {
+      //         trigger: about,
+      //         start: "top 75%",
+      //         end: "bottom 40%",
+      //         scrub: 1,
+      //       },
+      //     })
+      //     .from(aboutTitle, { y: 26, opacity: 0, ease: "none" }, 0)
+      //     .from(aboutLead, { y: 18, opacity: 0, stagger: 0.08, ease: "none" }, 0.1)
+      //     .from(aboutCard, { y: 26, opacity: 0, ease: "none" }, 0.15)
+      //     .from(aboutLines, { scaleX: 0, transformOrigin: "left center", ease: "none" }, 0.15)
+      //     .from(aboutDots, { scale: 0.7, opacity: 0, ease: "none" }, 0.18);
+      // }
 
-          // reduce-motion：直接设置到最终状态，避免动画
-          if (reduce) {
-            gsap.set(
-              [
-                q("[data-hero-title]"),
-                q("[data-hero-sub]"),
-                q("[data-hero-orb]"),
-                q("[data-about-title]"),
-                q("[data-about-lead] > *"),
-                q("[data-about-card]"),
-                q("[data-about-dot]"),
-                q("[data-about-line]"),
-                q("[data-product]"),
-                q("[data-product-card]"),
-                q("[data-node]"),
-                q("[data-feature-card]"),
-                q("[data-logo-item]"),
-                q("[data-metric]"),
-                q("[data-step]"),
-                q("[data-cta-card]"),
-                q("footer"),
-              ],
-              { clearProps: "all", opacity: 1, y: 0, x: 0, scale: 1 }
-            );
-            return () => {};
-          }
+      // // ===== Product =====
+      // const product = root.current!.querySelector<HTMLElement>("[data-product]");
+      // if (product) {
+      //   const productBadge = gsap.utils.toArray<HTMLElement>("[data-badge]");
+      //   const productTitle = gsap.utils.toArray<HTMLElement>("[data-product] [data-title]");
+      //   const productSubtitle = gsap.utils.toArray<HTMLElement>("[data-product] [data-subtitle]");
+      //   const productLead = gsap.utils.toArray<HTMLElement>("[data-product] [data-lead]");
+      //   const pipelineNodes = gsap.utils.toArray<HTMLElement>("[data-node]");
+      //   const productCards = gsap.utils.toArray<HTMLElement>("[data-product-card]");
 
-          // ======================
-          // 1) HERO
-          // ======================
-          const hero = q("[data-hero]");
-          if (hero) {
-            const tl = gsap.timeline({
-              defaults: { ease: "power3.out" },
-              scrollTrigger: {
-                trigger: hero,
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.6, // 微视差
-              },
-            });
+      //   gsap
+      //     .timeline({
+      //       scrollTrigger: {
+      //         trigger: product,
+      //         start: "top 75%",
+      //         end: "bottom 35%",
+      //         scrub: 1,
+      //       },
+      //     })
+      //     .from(productBadge, { y: 16, opacity: 0, ease: "none" }, 0)
+      //     .from(productTitle, { y: 24, opacity: 0, ease: "none" }, 0.05)
+      //     .from(productSubtitle, { y: 20, opacity: 0, ease: "none" }, 0.1)
+      //     .from(productLead, { y: 18, opacity: 0, ease: "none" }, 0.15)
+      //     .from(pipelineNodes, { y: 12, opacity: 0, stagger: 0.08, ease: "none" }, 0.2);
 
-            tl.fromTo(q("[data-hero-title]"), { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
-              .fromTo(q("[data-hero-sub]"), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.45")
-              .fromTo(
-                q("[data-hero-orb]"),
-                { scale: 0.9, opacity: 0 },
-                { scale: 1, opacity: 1, duration: 0.9 },
-                "-=0.7"
-              );
+      //   if (productCards.length) {
+      //     gsap.from(productCards, {
+      //       scrollTrigger: {
+      //         trigger: product,
+      //         start: "top 60%",
+      //         end: "bottom 20%",
+      //         scrub: 1,
+      //       },
+      //       y: 20,
+      //       opacity: 0,
+      //       scale: 0.98,
+      //       stagger: 0.1,
+      //       ease: "none",
+      //     });
+      //   }
+      // }
 
-            // 轻微漂浮（不绑 ScrollTrigger，纯装饰）
-            gsap.to(q("[data-hero-orb]"), {
-              y: -10,
-              duration: 2.2,
-              ease: "sine.inOut",
-              yoyo: true,
-              repeat: -1,
-            });
-          }
+      // // ===== Features (Pinned cards like Apple) =====
+      // const features = root.current!.querySelector<HTMLElement>("[data-features]");
+      // const featureCards = gsap.utils.toArray<HTMLElement>("[data-feature-card]");
+      // if (features && featureCards.length) {
+      //   gsap.set(featureCards, { opacity: 0, y: 20, scale: 0.98 });
+      //   gsap.set(featureCards[0], { opacity: 1, y: 0, scale: 1 });
 
-          // ======================
-          // 2) ABOUT
-          // ======================
-          const about = q("[data-about]");
-          if (about) {
-            const tl = gsap.timeline({
-              defaults: { ease: "power3.out" },
-              scrollTrigger: {
-                trigger: about,
-                start: "top 75%",
-                end: "bottom 30%",
-                toggleActions: "play none none reverse",
-              },
-            });
+      //   const ft = gsap.timeline({
+      //     scrollTrigger: {
+      //       trigger: features,
+      //       start: "top top",
+      //       end: `+=${featureCards.length * 120}%`,
+      //       pin: true,
+      //       scrub: 1,
+      //       anticipatePin: 1,
+      //     },
+      //   });
 
-            tl.fromTo(q("[data-about-title]"), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
-              .fromTo(
-                q("[data-about-lead] > *"),
-                { y: 16, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.55, stagger: 0.08 },
-                "-=0.35"
-              )
-              .fromTo(
-                q("[data-about-card]"),
-                { y: 18, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.55, stagger: 0.1 },
-                "-=0.15"
-              )
-              // 点位（小装饰）更“科技风”
-              .fromTo(
-                q("[data-about-dot]"),
-                { scale: 0.6, opacity: 0 },
-                { scale: 1, opacity: 1, duration: 0.45, stagger: 0.02 },
-                "-=0.35"
-              )
-              // 连接线从左展开
-              .fromTo(
-                q("[data-about-line]"),
-                { scaleX: 0, opacity: 0, transformOrigin: "left center" },
-                { scaleX: 1, opacity: 1, duration: 0.7 },
-                "-=0.4"
-              );
+      //   featureCards.forEach((card, i) => {
+      //     ft.to(card, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "none" }, i);
+      //     if (i > 0) {
+      //       ft.to(featureCards[i - 1], { opacity: 0, y: -20, scale: 0.98, duration: 0.3, ease: "none" }, i);
+      //     }
+      //   });
+      // }
 
-            const cards = Array.from(el.querySelectorAll("[data-about-card]")) as HTMLElement[];
-            cards.forEach((card) => {
-              const onEnter = () =>
-                gsap.to(card, {
-                  y: -6,
-                  duration: 0.25,
-                  ease: "power2.out",
-                });
-              const onLeave = () =>
-                gsap.to(card, {
-                  y: 0,
-                  duration: 0.25,
-                  ease: "power2.out",
-                });
+      // // ===== Timeline (Pinned highlight steps) =====
+      // const timeline = root.current!.querySelector<HTMLElement>("[data-timeline]");
+      // const steps = gsap.utils.toArray<HTMLElement>("[data-step]");
+      // if (timeline && steps.length) {
+      //   gsap.set(steps, { opacity: 0.35, y: 10 });
+      //   gsap.set(steps[0], { opacity: 1, y: 0 });
 
-              card.addEventListener("mouseenter", onEnter);
-              card.addEventListener("mouseleave", onLeave);
+      //   const tt = gsap.timeline({
+      //     scrollTrigger: {
+      //       trigger: timeline,
+      //       start: "top top",
+      //       end: `+=${steps.length * 80}%`,
+      //       pin: true,
+      //       scrub: 1,
+      //       anticipatePin: 1,
+      //     },
+      //   });
 
-              cleanups.push(() => {
-                card.removeEventListener("mouseenter", onEnter);
-                card.removeEventListener("mouseleave", onLeave);
-              });
-            });
-          }
+      //   steps.forEach((step, i) => {
+      //     tt.to(step, { opacity: 1, y: 0, duration: 0.25, ease: "none" }, i);
+      //     if (i > 0) {
+      //       tt.to(steps[i - 1], { opacity: 0.35, y: -6, duration: 0.25, ease: "none" }, i);
+      //     }
+      //   });
+      // }
 
-          // ======================
-          // 3) PRODUCT
-          // ======================
-          const product = q("[data-product]");
-          if (product) {
-            const tl = gsap.timeline({
-              defaults: { ease: "power3.out" },
-              scrollTrigger: {
-                trigger: product,
-                start: "top 80%",
-                end: "bottom 40%",
-                toggleActions: "play none none reverse",
-              },
-            });
+      // // ===== Metrics =====
+      // gsap.from("[data-metric]", {
+      //   scrollTrigger: {
+      //     trigger: "[data-metrics]",
+      //     start: "top 80%",
+      //     end: "bottom 50%",
+      //     scrub: 1,
+      //   },
+      //   y: 18,
+      //   opacity: 0,
+      //   stagger: 0.08,
+      //   ease: "none",
+      // });
 
-            tl.fromTo(q("[data-badge]"), { y: 12, opacity: 0 }, { y: 0, opacity: 1 })
-              .fromTo(q("[data-title]"), { y: 24, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.3")
-              .fromTo(q("[data-node]"), { y: 10, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08 }, "-=0.2");
-          }
+      // // ===== Logos =====
+      // gsap.from("[data-logo-item]", {
+      //   scrollTrigger: {
+      //     trigger: "[data-logos]",
+      //     start: "top 80%",
+      //     end: "bottom 50%",
+      //     scrub: 1,
+      //   },
+      //   y: 12,
+      //   opacity: 0,
+      //   stagger: 0.06,
+      //   ease: "none",
+      // });
 
-          // ======================
-          // 4) FEATURES
-          // ======================
-          const features = q("[data-features]");
-          if (features) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: features, start: "top 80%" } });
-            tl.fromTo(q("[data-feature-card]"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08 });
-          }
+      // // ===== CTA =====
+      // gsap.from("[data-cta-card]", {
+      //   scrollTrigger: {
+      //     trigger: "[data-cta]",
+      //     start: "top 80%",
+      //     end: "bottom 50%",
+      //     scrub: 1,
+      //   },
+      //   y: 22,
+      //   opacity: 0,
+      //   scale: 0.98,
+      //   ease: "none",
+      // });
 
-          // ======================
-          // 5) LOGOS
-          // ======================
-          const logos = q("[data-logos]");
-          if (logos) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: logos, start: "top 85%" } });
-            tl.fromTo(q("[data-logo-item]"), { y: 8, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04 });
-          }
-
-          // ======================
-          // 6) METRICS
-          // ======================
-          const metrics = q("[data-metrics]");
-          if (metrics) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: metrics, start: "top 85%" } });
-            tl.fromTo(q("[data-metric]"), { y: 12, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 });
-          }
-
-          // ======================
-          // 7) TIMELINE (内页 TimelineSection 已有内容)
-          // ======================
-          const timelineSec = q("[data-timeline]");
-          if (timelineSec) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: timelineSec, start: "top 75%" } });
-            tl.fromTo(q("[data-step]"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12 });
-          }
-
-          // ======================
-          // 8) CTA
-          // ======================
-          const cta = q("[data-cta]");
-          if (cta) {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: cta, start: "top 85%" } });
-            tl.fromTo(q("[data-cta-card]"), { y: 18, opacity: 0 }, { y: 0, opacity: 1 });
-          }
-
-          // ======================
-          // 9) FOOTER（可选）
-          // ======================
-          const footer = q("footer");
-          if (footer) {
-            gsap.fromTo(footer, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });
-          }
-
-          return () => cleanups.forEach((fn) => fn());
-        }
-      );
-
-      return () => {
-        mm.revert();
-        ScrollTrigger.refresh();
-      };
-    }, el);
+      ScrollTrigger.refresh();
+    }, root);
 
     return () => ctx.revert();
   }, [root]);

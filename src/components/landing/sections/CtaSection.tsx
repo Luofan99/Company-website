@@ -1,4 +1,29 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+const phoneRegex = /^(\+?\d{1,4}[\s-]?)?(\d[\s-]?){7,14}\d$/;
+
 export function CtaSection() {
+  const [contactValue, setContactValue] = useState("");
+  const [error, setError] = useState("");
+
+  const validate = (value: string) => {
+    if (!value.trim()) {
+      return "请输入邮箱或手机号";
+    }
+    if (!emailRegex.test(value) && !phoneRegex.test(value)) {
+      return "邮箱或手机号格式不正确";
+    }
+    return "";
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const nextError = validate(contactValue);
+    setError(nextError);
+  };
   // 动画注释:
   // - 入口: 卡片淡入 + CTA 按钮轻微上浮并出现
   // - 鼠标交互: hover 时光晕亮起, 按钮有微小 scale 动效
@@ -14,14 +39,14 @@ export function CtaSection() {
       {/* 背景：统一的渐变 + 网格 */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(34,211,238,0.14),transparent),radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(168,85,247,0.14),transparent)]" />
-        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px]" />
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:18px_18px]" />
+        <div className="absolute inset-0 opacity-25 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[64px_64px]" />
+        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(rgba(255,255,255,0.3)_1px,transparent_1px)] bg-size-[18px_18px]" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-6">
         <div
           data-cta-card
-          className="relative rounded-2xl border border-white/12 bg-white/[0.04] p-12 md:p-14 backdrop-blur shadow-[0_30px_140px_rgba(0,0,0,0.55)] overflow-hidden"
+          className="relative rounded-2xl border border-white/12 bg-white/4 p-12 md:p-14 backdrop-blur shadow-[0_30px_140px_rgba(0,0,0,0.55)] overflow-hidden"
         >
           {/* 装饰光晕 */}
           <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl" />
@@ -32,22 +57,52 @@ export function CtaSection() {
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.9)]" />
               <span className="tracking-wide">READY</span>
             </div>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300">
+            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl bg-clip-text text-transparent bg-linear-to-r from-cyan-300 via-white to-fuchsia-300">
               Deploy the cyber experience
             </h2>
             <p className="mt-3 text-base sm:text-lg text-white/75 max-w-2xl">
-              Want the next level? We can add: side nav scroll spy, section progress bar, parallaxlines, and a
-              HUDdashboard section.
+              留下邮箱或手机号，我们会在 24 小时内联系并提供专属演示。
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <button className="px-7 py-3 rounded-full bg-white text-black font-medium hover:opacity-90 transition">
-                Start Building
-              </button>
-              <button className="px-7 py-3 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 transition">
-                Talk to Us
-              </button>
-            </div>
+            <form
+              onSubmit={handleSubmit}
+              className="mt-10 grid gap-4 rounded-2xl border border-white/12 bg-white/3 p-4 sm:p-5 backdrop-blur"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <label className="flex-1" htmlFor="cta-contact">
+                  <span className="sr-only">邮箱或手机号</span>
+                  <input
+                    id="cta-contact"
+                    type="text"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="邮箱或手机号"
+                    value={contactValue}
+                    onChange={(event) => {
+                      const nextValue = event.target.value;
+                      setContactValue(nextValue);
+                      if (error) {
+                        setError(validate(nextValue));
+                      }
+                    }}
+                    onBlur={() => setError(validate(contactValue))}
+                    className="h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white outline-none transition focus:border-cyan-300/80 focus:ring-2 focus:ring-cyan-400/30"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="h-12 shrink-0 rounded-xl bg-linear-to-r from-cyan-300 via-white to-fuchsia-300 px-6 text-sm font-semibold text-black shadow-[0_12px_40px_rgba(34,211,238,0.35)] transition hover:brightness-105"
+                >
+                  获取演示
+                </button>
+              </div>
+              <div className="flex flex-col gap-2 text-xs sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-white/60">仅用于联系，不会公开或骚扰。</p>
+                <p className={`text-right text-xs ${error ? "text-rose-300" : "text-white/60"}`}>
+                  {error || "支持邮箱或手机号格式"}
+                </p>
+              </div>
+            </form>
           </div>
         </div>
       </div>

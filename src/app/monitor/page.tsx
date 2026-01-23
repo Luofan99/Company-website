@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 import {
   AreaChart,
   Area,
@@ -14,26 +14,16 @@ import {
   PolarAngleAxis,
   PolarRadiusAxis,
   Radar,
-} from 'recharts';
-import {
-  ArrowUp,
-  ArrowDown,
-  Minus,
-  RefreshCw,
-  AlertCircle,
-  Search,
-  ShieldCheck,
-} from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { MONITOR_DATA } from '@/lib/monitor-data';
-import { cn } from '@/lib/utils';
+} from "recharts";
+import { ArrowUp, ArrowDown, Minus, RefreshCw, AlertCircle, Search, ShieldCheck } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { MONITOR_DATA } from "@/lib/monitor-data";
+import { cn } from "@/lib/utils";
 
 export default function MonitorPage() {
   return (
     <main className="min-h-screen flex flex-col bg-slate-950">
-      <Navbar />
-
       <div className="pt-32 pb-16 flex-grow">
         <div className="container mx-auto px-4">
           {/* Header */}
@@ -48,8 +38,7 @@ export default function MonitorPage() {
                 <span className="w-2 h-2 bg-green-500 rounded-full block" />
               </div>
               <span className="text-xs text-slate-400">
-                最后更新:{' '}
-                <span className="font-mono text-slate-300">{MONITOR_DATA.lastUpdated}</span>
+                最后更新: <span className="font-mono text-slate-300">{MONITOR_DATA.lastUpdated}</span>
               </span>
               <button className="ml-2 p-1 hover:bg-slate-800 rounded transition-colors">
                 <RefreshCw size={14} className="text-slate-500 hover:text-cyan-400" />
@@ -79,18 +68,18 @@ export default function MonitorPage() {
                   <span className="text-3xl font-bold text-white font-mono">{metric.value}</span>
                   <div
                     className={cn(
-                      'flex items-center text-xs font-medium px-2 py-1 rounded-full mb-1',
-                      metric.trend === 'up'
-                        ? 'bg-green-500/10 text-green-400'
-                        : metric.trend === 'down'
-                          ? 'bg-red-500/10 text-red-400'
-                          : 'bg-slate-500/10 text-slate-400',
+                      "flex items-center text-xs font-medium px-2 py-1 rounded-full mb-1",
+                      metric.trend === "up"
+                        ? "bg-green-500/10 text-green-400"
+                        : metric.trend === "down"
+                          ? "bg-red-500/10 text-red-400"
+                          : "bg-slate-500/10 text-slate-400"
                     )}
                   >
-                    {metric.trend === 'up' && <ArrowUp size={12} className="mr-1" />}
-                    {metric.trend === 'down' && <ArrowDown size={12} className="mr-1" />}
-                    {metric.trend === 'neutral' && <Minus size={12} className="mr-1" />}
-                    {metric.change > 0 ? `${metric.change}%` : '持平'}
+                    {metric.trend === "up" && <ArrowUp size={12} className="mr-1" />}
+                    {metric.trend === "down" && <ArrowDown size={12} className="mr-1" />}
+                    {metric.trend === "neutral" && <Minus size={12} className="mr-1" />}
+                    {metric.change > 0 ? `${metric.change}%` : "持平"}
                   </div>
                 </div>
               </motion.div>
@@ -120,21 +109,15 @@ export default function MonitorPage() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      stroke="#64748b"
-                      fontSize={12}
-                      tickLine={false}
-                      axisLine={false}
-                    />
+                    <XAxis dataKey="date" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                     <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0f172a',
-                        borderColor: '#1e293b',
-                        color: '#f8fafc',
+                        backgroundColor: "#0f172a",
+                        borderColor: "#1e293b",
+                        color: "#f8fafc",
                       }}
-                      itemStyle={{ color: '#06b6d4' }}
+                      itemStyle={{ color: "#06b6d4" }}
                     />
                     <Area
                       type="monotone"
@@ -164,7 +147,7 @@ export default function MonitorPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart cx="50%" cy="50%" outerRadius="70%" data={MONITOR_DATA.radarData}>
                     <PolarGrid stroke="#334155" />
-                    <PolarAngleAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+                    <PolarAngleAxis dataKey="name" tick={{ fill: "#94a3b8", fontSize: 12 }} />
                     <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
                     <Radar
                       name="GEO Score"
@@ -176,9 +159,9 @@ export default function MonitorPage() {
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0f172a',
-                        borderColor: '#1e293b',
-                        color: '#f8fafc',
+                        backgroundColor: "#0f172a",
+                        borderColor: "#1e293b",
+                        color: "#f8fafc",
                       }}
                     />
                   </RadarChart>
@@ -231,16 +214,16 @@ export default function MonitorPage() {
                         </div>
                       </td>
                       <td className="p-4 text-center">
-                        <RankingBadge rank={kw.platforms['DeepSeek']} />
+                        <RankingBadge rank={kw.platforms["DeepSeek"]} />
                       </td>
                       <td className="p-4 text-center">
-                        <RankingBadge rank={kw.platforms['豆包']} />
+                        <RankingBadge rank={kw.platforms["豆包"]} />
                       </td>
                       <td className="p-4 text-center">
-                        <RankingBadge rank={kw.platforms['元宝']} />
+                        <RankingBadge rank={kw.platforms["元宝"]} />
                       </td>
                       <td className="p-4 text-center">
-                        <RankingBadge rank={kw.platforms['文心']} />
+                        <RankingBadge rank={kw.platforms["文心"]} />
                       </td>
                     </tr>
                   ))}

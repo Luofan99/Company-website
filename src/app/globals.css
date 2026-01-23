@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import "tw-animate-css";
 /* @import "tw-animate-css"; */
 
 @custom-variant dark (&:is(.dark *));
@@ -138,6 +139,27 @@ body {
 }
 
 @layer base {
+  :root {
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+ 
+  .dark {
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -147,12 +169,11 @@ body {
 }
 
 @keyframes scan {
-  0% {
-    transform: translateY(-10%);
-  }
-  100% {
-    transform: translateY(10%);
-  }
+  0%   { background-position: -120% 0; }
+  100% { background-position: 120% 0; }
+}
+.animate-scan {
+  animation: scan 2.8s ease-in-out infinite;
 }
 
 .cyber-scanlines {
@@ -160,3 +181,139 @@ body {
   background-size: 100% 10px;
   animation: scan 6s linear infinite;
 }
+
+/* 让渐变“流动” */
+.fx-holo {
+  position: relative;
+  display: inline-block;
+  background-size: 300% 100%;
+  animation: fx-holo-shift 3.2s ease-in-out infinite,
+             fx-holo-jitter 1.8s steps(2, end) infinite;
+  will-change: background-position, transform, filter;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25));
+}
+
+/* 扫描高光条（在字上“扫过”） */
+.fx-holo::after {
+  content: "";
+  position: absolute;
+  inset: -10% -20%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 18%,
+    transparent 35%
+  );
+  transform: translateX(-60%) skewX(-20deg);
+  mix-blend-mode: screen;
+  animation: fx-holo-scan 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 渐变移动 */
+@keyframes fx-holo-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 微抖动（很轻，不影响阅读） */
+@keyframes fx-holo-jitter {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(0.3px, -0.2px, 0); }
+  20% { transform: translate3d(-0.2px, 0.3px, 0); }
+  30% { transform: translate3d(0.4px, 0.2px, 0); }
+  40% { transform: translate3d(-0.3px, -0.2px, 0); }
+}
+
+/* 高光扫描 */
+@keyframes fx-holo-scan {
+  0%   { transform: translateX(-60%) skewX(-20deg); opacity: 0.0; }
+  20%  { opacity: 0.7; }
+  55%  { opacity: 0.4; }
+  100% { transform: translateX(60%) skewX(-20deg); opacity: 0.0; }
+}
+
+.fx-glitch {
+  position: relative;
+  display: inline-block;
+  background-size: 260% 100%;
+  animation: fx-glitch-hue 2.8s ease-in-out infinite;
+  will-change: filter, transform, background-position;
+}
+
+/* 两层复制文本，做错位裁切 */
+.fx-glitch::before,
+.fx-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fx-glitch::before {
+  transform: translateX(-1px);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+  animation: fx-glitch-slice1 1.9s infinite steps(2, end);
+}
+
+.fx-glitch::after {
+  transform: translateX(1px);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.30);
+  animation: fx-glitch-slice2 2.2s infinite steps(2, end);
+}
+
+/* 渐变流动 + 轻微色相变化 */
+@keyframes fx-glitch-hue {
+  0%   { background-position: 0% 50%; filter: hue-rotate(0deg) saturate(1.15); }
+  50%  { background-position: 100% 50%; filter: hue-rotate(22deg) saturate(1.25); }
+  100% { background-position: 0% 50%; filter: hue-rotate(0deg) saturate(1.15); }
+}
+
+/* 裁切条纹（撕裂感） */
+@keyframes fx-glitch-slice1 {
+  0%   { clip-path: inset(0 0 80% 0); transform: translate(-1px, 0); }
+  10%  { clip-path: inset(15% 0 60% 0); transform: translate(-3px, -1px); }
+  20%  { clip-path: inset(35% 0 40% 0); transform: translate(2px, 1px); }
+  30%  { clip-path: inset(55% 0 25% 0); transform: translate(-2px, 0); }
+  40%  { clip-path: inset(70% 0 10% 0); transform: translate(3px, -1px); }
+  50%  { clip-path: inset(10% 0 72% 0); transform: translate(-2px, 1px); }
+  60%  { clip-path: inset(42% 0 38% 0); transform: translate(2px, 0); }
+  70%  { clip-path: inset(62% 0 20% 0); transform: translate(-3px, -1px); }
+  80%  { clip-path: inset(80% 0 0 0);  transform: translate(1px, 1px); }
+  100% { clip-path: inset(0 0 80% 0); transform: translate(-1px, 0); }
+}
+
+@keyframes fx-glitch-slice2 {
+  0%   { clip-path: inset(82% 0 0 0);  transform: translate(1px, 0); }
+  12%  { clip-path: inset(60% 0 18% 0); transform: translate(3px, 1px); }
+  24%  { clip-path: inset(40% 0 35% 0); transform: translate(-2px, -1px); }
+  36%  { clip-path: inset(22% 0 55% 0); transform: translate(2px, 0); }
+  48%  { clip-path: inset(8% 0 72% 0);  transform: translate(-3px, 1px); }
+  60%  { clip-path: inset(52% 0 30% 0); transform: translate(2px, -1px); }
+  72%  { clip-path: inset(74% 0 8% 0);  transform: translate(-2px, 0); }
+  100% { clip-path: inset(82% 0 0 0);  transform: translate(1px, 0); }
+}
+
+.fx-glitch-hover { position: relative; display: inline-block; background-size: 260% 100%; animation: fx-glitch-hue 3.2s ease-in-out infinite; }
+.fx-glitch-hover::before,
+.fx-glitch-hover::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fx-glitch-hover:hover::before { opacity: 1; animation: fx-glitch-slice1 1.2s infinite steps(2, end); transform: translateX(-1px); }
+.fx-glitch-hover:hover::after  { opacity: 1; animation: fx-glitch-slice2 1.35s infinite steps(2, end); transform: translateX(1px); }

@@ -1,17 +1,15 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { NEWS_DATA } from '@/lib/news-data';
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight, Calendar, Clock, Tag } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { NEWS_DATA } from "@/lib/news-data";
 
 export default function NewsPage() {
   return (
     <main className="min-h-screen flex flex-col bg-slate-950">
-      <Navbar />
-
       {/* Header */}
       <section className="pt-32 pb-16 relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[100px] -z-10" />
@@ -66,9 +64,7 @@ export default function NewsPage() {
                     <Link href={`/news/${article.id}`}>{article.title}</Link>
                   </h2>
 
-                  <p className="text-slate-400 mb-6 line-clamp-3 leading-relaxed">
-                    {article.excerpt}
-                  </p>
+                  <p className="text-slate-400 mb-6 line-clamp-3 leading-relaxed">{article.excerpt}</p>
 
                   <Link
                     href={`/news/${article.id}`}

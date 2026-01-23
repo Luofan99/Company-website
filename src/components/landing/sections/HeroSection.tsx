@@ -1,9 +1,4 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MorphDotMapInteractive } from "@/components/InsightToImpactDots";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   // 动画注释:
@@ -16,77 +11,8 @@ export function HeroSection() {
       .from('[data-hero-title]', { y: 50, opacity: 0, duration: 0.8 }, '-=0.8')
       .from('[data-hero-slogan]', { y: 30, opacity: 0, duration: 0.6 }, '-=0.4');
   */
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      if (!sectionRef.current) return;
-
-      const orb = sectionRef.current.querySelector("[data-hero-orb]");
-      const title = sectionRef.current.querySelector("[data-hero-title]");
-      const sub = sectionRef.current.querySelector("[data-hero-sub]");
-      const cta = sectionRef.current.querySelectorAll("button");
-      const slogan = sectionRef.current.querySelector("[data-hero-slogan]");
-      const capabilities = sectionRef.current.querySelectorAll("[data-capability]");
-
-      if (!orb || !title || !slogan || !sub || !capabilities.length || !cta.length) return;
-
-      // Initial states
-      gsap.set(orb, { scale: 0.8, opacity: 0 });
-      gsap.set(title, { y: 50, opacity: 0 });
-      gsap.set(slogan, { y: 30, opacity: 0 });
-      gsap.set(sub, { y: 30, opacity: 0 });
-      gsap.set(capabilities, { y: 20, opacity: 0 });
-      gsap.set(cta, { y: 20, opacity: 0 });
-
-      // Timeline for entrance animation
-      const tl = gsap.timeline();
-
-      tl.to(orb, { scale: 1, opacity: 0.7, duration: 1.2, ease: "power3.out" })
-        .to(title, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.8")
-        .to(slogan, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, "-=0.4")
-        .to(sub, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, "-=0.2")
-        .to(capabilities, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power3.out" }, "-=0.1")
-        .to(cta, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power3.out" }, "-=0.1");
-
-      // Parallax effect for orb
-      gsap.to(orb, {
-        yPercent: 30,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      // Continuous rotation for orb
-      gsap.to(orb, {
-        rotation: 360,
-        duration: 20,
-        repeat: -1,
-        ease: "none",
-      });
-
-      // Subtle floating animation for capabilities
-      gsap.to(capabilities, {
-        y: -5,
-        duration: 2,
-        stagger: 0.2,
-        yoyo: true,
-        repeat: -1,
-        ease: "power1.inOut",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} data-hero className="relative h-screen overflow-hidden flex items-center justify-center">
+    <section data-hero className="relative h-screen overflow-hidden flex items-center justify-center">
       {/* 渐变背景层 */}
       <div
         className="absolute inset-0 flex items-center justify-center"
@@ -153,24 +79,26 @@ export function HeroSection() {
           className="mt-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05]"
         >
           重新定义品牌在
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">
-            {" "}
-            AI时代{" "}
+          <span
+            className="fx-glitch-hover bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600"
+            data-text="AI时代"
+          >
+            AI时代
           </span>
           的竞争力
         </h1>
 
         {/* H2 / Slogan */}
-        <div data-hero-slogan className="mt-6 flex flex-col items-center gap-2">
-          <div className="group relative inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-600/10 px-8 py-3 backdrop-blur-xl shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/30 hover:border-cyan-400/40">
-            {/* 背景动画光晕 */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-400/20 via-blue-500/20 to-purple-600/20 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
-
-            <h2 className="relative text-3xl md:text-5xl font-bold tracking-tight">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-gradient">
-                FROM INSIGHT TO IMPACT
-              </span>
-            </h2>
+        <div data-hero-slogan className="mt-12 flex flex-col items-center gap-3">
+          <h2 className="text-3xl md:text-5xl font-medium tracking-[0.2em]">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-gradient">
+              FROM INSIGHT TO IMPACT
+            </span>
+          </h2>
+          <div className="flex items-center gap-4 opacity-70">
+            <span className="h-px w-12 bg-cyan-400/40" />
+            <span className="text-xs tracking-[0.45em] text-cyan-400/70">SYSTEM MISSION</span>
+            <span className="h-px w-12 bg-cyan-400/40" />
           </div>
         </div>
 

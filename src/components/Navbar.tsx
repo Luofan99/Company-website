@@ -87,7 +87,7 @@ export default function Navbar() {
 
             {/* CTA */}
             <Link
-              href="/#calculator"
+              href="/products"
               className={[
                 "group relative px-6 py-2 rounded-full",
                 "bg-gradient-to-r from-cyan-500 to-blue-600",
@@ -98,7 +98,7 @@ export default function Navbar() {
               {/* <span className="text-[10px] tracking-[0.25em] uppercase opacity-80">
                 Proof of Concept
               </span> */}
-              <span className="text-sm font-medium">POC 测算</span>
+              <span className="text-sm font-medium">试试 ZingLens</span>
             </Link>
           </nav>
         </div>

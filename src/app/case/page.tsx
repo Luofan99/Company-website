@@ -24,8 +24,6 @@ import { cn } from "@/lib/utils";
 export default function MonitorPage() {
   return (
     <main className="min-h-screen flex flex-col bg-slate-950">
-      <Navbar />
-
       <div className="pt-32 pb-16 flex-grow">
         <div className="container mx-auto px-4">
           {/* Header */}
