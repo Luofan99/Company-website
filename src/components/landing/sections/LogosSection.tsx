@@ -2,14 +2,14 @@ import Image from "next/image";
 
 export function LogosSection() {
   const logos = [
-    { name: "无限极", src: "/images/logos/infinitus.webp" },
-    { name: "西子健康", src: "/images/logos/xizi-health.png" },
-    { name: "AVEA", src: "/images/logos/Avea_Logo_Black_2_2.webp" },
-    { name: "妈妈网", src: "/images/logos/mama.png" },
-    { name: "三陶教育", src: "/images/logos/santao.png" },
+    { name: "无限极", src: "/images/logos/infinitus.svg" },
+    { name: "西子健康", src: "/images/logos/xizi.svg" },
+    { name: "AVEA", src: "/images/logos/Avea.svg" },
+    { name: "妈妈网", src: "/images/logos/mama.svg" },
+    { name: "三陶教育", src: "/images/logos/santao.svg" },
     { name: "宝洁", src: "/images/logos/P_G_Logo_RGB.svg" },
-    { name: "农夫山泉", src: "/images/logos/nongfu.png" },
-    { name: "欣和", src: "/images/logos/logo-shinho.svg" },
+    { name: "农夫山泉", src: "/images/logos/nongfu.svg" },
+    { name: "Shinho欣和", src: "/images/logos/shinho.svg" },
   ];
 
   return (

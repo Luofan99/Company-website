@@ -29,7 +29,7 @@ export function LandingPageClient() {
         {/* <MetricsSection /> */}
         {/* <TimelineSection /> */}
         <CtaSection />
-        <ZingnexSection />
+        {/* <ZingnexSection /> */}
         <FooterSection />
       </div>
     </div>

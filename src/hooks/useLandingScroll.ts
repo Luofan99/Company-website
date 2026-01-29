@@ -57,9 +57,21 @@ export function useLandingScroll(root: React.RefObject<HTMLDivElement | null>) {
             // 每张卡片占用一段滚动距离，保持叙事感
             end: () => `+=${featureScrollEnd()}`,
             pin: true,
-            scrub: true,
+            scrub: 0.4,
             invalidateOnRefresh: true,
             anticipatePin: 1,
+            ...(featureCards.length > 1
+              ? {
+                  // 停止滚动时自动吸附到整卡，避免停在两张卡之间
+                  snap: {
+                    snapTo: 1 / (featureCards.length - 1),
+                    duration: { min: 0.2, max: 0.35 },
+                    delay: 0.15,
+                    inertia: false,
+                    ease: "power2.out",
+                  },
+                }
+              : {}),
           },
         });
 

@@ -304,11 +304,11 @@ export function GlobalTechBackground() {
         </g>
 
         {/* 2) Hex 点阵 */}
-        <g>
+        {/* <g>
           {hexDots.map((d, i) => (
             <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={`rgba(180,200,255,${d.o})`} />
           ))}
-        </g>
+        </g> */}
 
         {/* 3) 网络连接线 */}
         <g ref={linksGRef} opacity="0.7">

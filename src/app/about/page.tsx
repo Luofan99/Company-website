@@ -137,7 +137,7 @@ export default function AboutPage() {
                   <p className="text-white/75 leading-relaxed mb-4">
                     ZingNEX
                     响指智能（上海响指智能信息科技有限公司）是领先的生成式引擎优化（GEO）解决方案提供商。公司成立于 AI
-                    重塑信息传播的历史拐点，由来自互联网大模型公司的技术专家与顶级品牌咨询公司的战略顾问共同创立，形成了罕见的
+                    重塑信息传播的历史拐点，由来自互联网大模型公司的技术专家与顶级品牌咨询公司的战略顾问共同创立，形成了极具竞争力的
                     <span className="text-cyan-300/90">&ldquo;技术工程 × 商业策略双维驱动&rdquo;</span>基因。
                   </p>
                   <p className="text-white/60 leading-relaxed">
@@ -217,9 +217,9 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(56,189,248,0.12),transparent_50%)]" />
                 <div className="relative">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="h-10 w-10 rounded-xl border border-cyan-500/30 bg-cyan-500/10 grid place-items-center">
+                    {/* <div className="h-10 w-10 rounded-xl border border-cyan-500/30 bg-cyan-500/10 grid place-items-center">
                       <span className="text-cyan-300 text-lg">⚡</span>
-                    </div>
+                    </div> */}
                     <h3 className="text-lg font-semibold text-white">技术维度</h3>
                   </div>
                   <ul className="space-y-3 text-white/70">
@@ -244,9 +244,9 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(99,102,241,0.12),transparent_50%)]" />
                 <div className="relative">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="h-10 w-10 rounded-xl border border-indigo-500/30 bg-indigo-500/10 grid place-items-center">
+                    {/* <div className="h-10 w-10 rounded-xl border border-indigo-500/30 bg-indigo-500/10 grid place-items-center">
                       <span className="text-indigo-300 text-lg">🎯</span>
-                    </div>
+                    </div> */}
                     <h3 className="text-lg font-semibold text-white">战略维度</h3>
                   </div>
                   <ul className="space-y-3 text-white/70">

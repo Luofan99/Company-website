@@ -165,7 +165,7 @@ export default function NewsPage() {
         </section>
 
         {/* Selector + Sections */}
-        <section className="pb-24 grow">
+        <section className="pb-24 pt-16 grow">
           <div className="container mx-auto px-6">
             <div className="relative rounded-2xl border border-white/12 bg-white/4 p-6 md:p-8 max-w-6xl mx-auto backdrop-blur shadow-[0_20px_80px_rgba(34,211,238,0.04)]">
               {/* Card Glow */}

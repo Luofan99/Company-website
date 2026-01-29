@@ -29,7 +29,7 @@ const PRODUCT_LINES: Array<{
     stageEn: "Sense with",
     tagline: "数字消费者与热词嗅探引擎",
     taglineEn: "Consumer & trend sensing engine",
-    logo: "/images/logos/ZingPulse-white-blue.svg",
+    logo: "/images/logos/ZingPulse-white.svg",
     bullets: [
       { k: "核心能力", v: "实时捕捉AI平台上的消费者查询趋势、新兴关键词与需求信号" },
       { k: "技术底层", v: "多平台数据采集 + 语义分析，追踪主流AI助手的提问模式" },
@@ -45,7 +45,7 @@ const PRODUCT_LINES: Array<{
     stageEn: "See with",
     tagline: "品牌GEO表现洞察分析平台",
     taglineEn: "GEO performance intelligence",
-    logo: "/images/logos/ZingLens-white-blue.svg",
+    logo: "/images/logos/ZingLens-white.svg",
     bullets: [
       { k: "核心能力", v: "基于BASS品牌AI强度指标来评估品牌在AI生成内容中的竞争力" },
       { k: "技术底层", v: "跨平台AI答案抓取、NLP、权威性评估、语义相关性分析" },
@@ -61,7 +61,7 @@ const PRODUCT_LINES: Array<{
     stageEn: "Produce with",
     tagline: "内容动态生成引擎",
     taglineEn: "GEO-optimized content engine",
-    logo: "/images/logos/ZingWorks-white-blue.svg",
+    logo: "/images/logos/ZingWorks-white.svg",
     bullets: [
       { k: "核心能力", v: "基于GEO原则生成更易被AI理解与引用的品牌内容" },
       { k: "技术底层", v: "LLM + 结构化标注 + 语义优化算法" },
@@ -77,7 +77,7 @@ const PRODUCT_LINES: Array<{
     stageEn: "Distribute with",
     tagline: "内容分发与管理中枢",
     taglineEn: "Distribution & governance hub",
-    logo: "/images/logos/ZingHub-white-blue.svg",
+    logo: "/images/logos/ZingHub-white.svg",
     bullets: [
       { k: "核心能力", v: "多渠道发布、效果追踪、智能调度与版本管理" },
       { k: "技术底层", v: "API集成生态、归因分析、A/B测试框架" },
