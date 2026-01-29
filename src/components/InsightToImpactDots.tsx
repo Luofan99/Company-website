@@ -41,6 +41,7 @@ type MorphDotMapInteractiveProps = {
 
   glow?: { enabled?: boolean; blur?: number };
   backgroundBlobs?: boolean;
+  background?: boolean;
 
   interactive?: boolean;
   hoverRadius?: number;
@@ -71,10 +72,11 @@ export function MorphDotMapInteractive({
 
   dotRadiusRange = [1.2, 3.0],
   dotAlphaRange = [0.25, 0.8],
-  dotColor = "rgba(34,211,238,0.95)",
+  dotColor = "rgba(56,189,248,0.9)",
 
   glow = { enabled: true, blur: 1.2 },
   backgroundBlobs = true,
+  background = true,
 
   interactive = true,
   hoverRadius = 0.18,
@@ -279,26 +281,34 @@ export function MorphDotMapInteractive({
 
   const glowEnabled = glow?.enabled ?? true;
   const glowBlur = glow?.blur ?? 1.2;
+  const showBackground = background;
 
   return (
     <div className={["relative", className].join(" ")}>
       <div
-        className="relative overflow-hidden border border-white/10 bg-black"
+        className={[
+          "relative overflow-hidden",
+          showBackground ? "border border-white/10 bg-[#0a0f1d]" : "bg-transparent",
+        ].join(" ")}
         style={{ width: w, height: h }}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
         onMouseDown={onMouseDown}
         onMouseUp={onMouseUp}
       >
-        {/* ✅ 美术：微弱网格 + 扫描线 + 暗角（都 pointer-events-none） */}
-        <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px]" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(to_bottom,transparent,rgba(255,255,255,0.18),transparent)] [background-size:100%_12px]" />
-        <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(circle_at_center,black_40%,transparent_70%)] bg-black/60" />
+        {showBackground && (
+          <>
+            {/* ✅ 美术：微弱网格 + 扫描线 + 暗角（都 pointer-events-none） */}
+            <div className="pointer-events-none absolute inset-0 opacity-20 bg-[linear-gradient(to_right,rgba(180,200,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(180,200,255,0.08)_1px,transparent_1px)] bg-size-[64px_64px]" />
+            <div className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_bottom,transparent,rgba(180,200,255,0.18),transparent)] bg-size-[100%_12px]" />
+            <div className="pointer-events-none absolute inset-0 mask-[radial-gradient(circle_at_center,black_40%,transparent_70%)] bg-[#070b18]/70" />
+          </>
+        )}
 
-        {backgroundBlobs && (
+        {showBackground && backgroundBlobs && (
           <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-cyan-500/20 blur-3xl" />
-            <div className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
+            <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-cyan-500/18 blur-3xl" />
+            <div className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-indigo-500/16 blur-3xl" />
           </div>
         )}
 

@@ -7,5 +7,9 @@ export function FooterSection() {
   /*
     gsap.from('footer', { y: 6, opacity: 0, duration: 0.5 });
   */
-  return <Footer />;
+  return (
+    <section data-section="footer">
+      <Footer />
+    </section>
+  );
 }

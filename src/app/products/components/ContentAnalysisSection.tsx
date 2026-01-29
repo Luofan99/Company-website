@@ -44,57 +44,107 @@ export default function ContentAnalysisSection({ brand, brandInsights }: Content
       className="space-y-6"
     >
       <div>
-        <h2 className="text-2xl font-semibold mb-2">{brand}内容分析</h2>
-        <p className="text-slate-400">围绕内容结构与触达效率，识别高表现素材与优化方向。</p>
+        <div className="flex items-center gap-3 mb-3">
+          <div className="h-7 w-1 rounded-full bg-linear-to-b from-purple-400 to-pink-500" />
+          <h2 className="text-2xl font-semibold text-white">{brand}内容分析</h2>
+        </div>
+        <p className="text-white/60 ml-4">围绕内容结构与触达效率，识别高表现素材与优化方向。</p>
       </div>
 
       <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6">
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
-          <div className="text-sm text-slate-400 mb-4">参考文章来源统计</div>
-          <Table className="text-slate-200">
-            <TableHeader>
-              <TableRow className="border-slate-800">
-                <TableHead className="text-slate-400">排名</TableHead>
-                <TableHead className="text-slate-400">来源</TableHead>
-                <TableHead className="text-slate-400">提及数</TableHead>
-                <TableHead className="text-right text-slate-400">占比</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {sourceRank.map((row, index) => (
-                <TableRow key={row.name} className="border-slate-800">
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell className="font-medium">{row.name}</TableCell>
-                  <TableCell>{row.mentions}</TableCell>
-                  <TableCell className="text-right">
-                    {totalMentions ? `${((row.mentions / totalMentions) * 100).toFixed(1)}%` : "--"}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        {/* Source Statistics Table */}
+        <div className="relative rounded-2xl border border-white/12 bg-white/4 p-5 backdrop-blur">
+          <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_0%_100%,rgba(168,85,247,0.06),transparent_50%)]" />
+          <div className="relative">
+            <div className="flex items-center gap-2 text-sm text-white/50 mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple-400/60" />
+              参考文章来源统计
+            </div>
+            <div className="overflow-x-auto">
+              <Table className="text-white/85">
+                <TableHeader>
+                  <TableRow className="border-white/10 hover:bg-transparent">
+                    <TableHead className="text-white/50 font-normal">排名</TableHead>
+                    <TableHead className="text-white/50 font-normal">来源</TableHead>
+                    <TableHead className="text-white/50 font-normal">提及数</TableHead>
+                    <TableHead className="text-right text-white/50 font-normal">占比</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {sourceRank.map((row, index) => (
+                    <TableRow key={row.name} className="border-white/8 hover:bg-white/4 transition-colors">
+                      <TableCell>
+                        <span
+                          className={`inline-flex items-center justify-center h-5 w-5 rounded text-xs font-medium ${
+                            index < 3
+                              ? "bg-linear-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 text-purple-200"
+                              : "bg-white/5 border border-white/10 text-white/60"
+                          }`}
+                        >
+                          {index + 1}
+                        </span>
+                      </TableCell>
+                      <TableCell className="font-medium text-white">{row.name}</TableCell>
+                      <TableCell>{row.mentions}</TableCell>
+                      <TableCell className="text-right">
+                        <span className="text-purple-300">
+                          {totalMentions ? `${((row.mentions / totalMentions) * 100).toFixed(1)}%` : "--"}
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
-          <div className="text-sm text-slate-400 mb-4">高频引用文章统计 TOP5</div>
-          <div className="space-y-4">
-            {topArticles.map((article) => (
-              <div key={article.id} className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-                <div className="text-slate-100 font-medium">{article.title}</div>
-                <div className="mt-2 block text-sm text-slate-400">URL：{article.url}</div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {article.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2 py-1 rounded-full bg-slate-900/70 border border-slate-800 text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+        {/* Top Articles */}
+        <div className="relative rounded-2xl border border-white/12 bg-white/4 p-5 backdrop-blur">
+          <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_100%_0%,rgba(236,72,153,0.06),transparent_50%)]" />
+          <div className="relative">
+            <div className="flex items-center gap-2 text-sm text-white/50 mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-pink-400/60" />
+              高频引用文章统计 TOP5
+            </div>
+            <div className="space-y-3">
+              {topArticles.map((article, idx) => (
+                <div
+                  key={article.id}
+                  className="group relative rounded-xl border border-white/10 bg-black/30 p-4 hover:border-white/20 transition-all duration-200"
+                >
+                  <div className="absolute inset-0 rounded-xl bg-[radial-gradient(circle_at_0%_50%,rgba(236,72,153,0.04),transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative">
+                    <div className="flex items-start gap-3">
+                      <span
+                        className={`shrink-0 inline-flex items-center justify-center h-6 w-6 rounded-md text-xs font-medium ${
+                          idx < 3
+                            ? "bg-linear-to-br from-pink-500/20 to-rose-500/20 border border-pink-500/30 text-pink-200"
+                            : "bg-white/5 border border-white/10 text-white/60"
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-white font-medium truncate">{article.title}</div>
+                        <div className="mt-1.5 text-sm text-white/40">URL：{article.url}</div>
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {article.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-xs px-2 py-1 rounded-full bg-white/5 border border-white/10 text-white/60"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                          <span className="text-xs text-pink-300/80 ml-auto">引用数：{article.cites}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-3 text-xs text-slate-400">引用数：{article.cites}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -36,8 +36,11 @@ export default function BrandVoiceSection({ brand, voiceRankData }: BrandVoiceSe
       className="space-y-6"
     >
       <div>
-        <h2 className="text-2xl font-semibold mb-2">{brand}品牌声量</h2>
-        <p className="text-slate-400">从全域声量与口碑分布出发，识别影响品牌心智的关键触点。</p>
+        <div className="flex items-center gap-3 mb-3">
+          <div className="h-7 w-1 rounded-full bg-linear-to-b from-cyan-400 to-indigo-500" />
+          <h2 className="text-2xl font-semibold text-white">{brand}品牌声量</h2>
+        </div>
+        <p className="text-white/60 ml-4">从全域声量与口碑分布出发，识别影响品牌心智的关键触点。</p>
       </div>
 
       <VoiceRankTable data={rankData} />

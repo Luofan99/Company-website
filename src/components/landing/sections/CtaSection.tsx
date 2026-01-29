@@ -35,33 +35,41 @@ export function CtaSection() {
   */
 
   return (
-    <section data-cta className="relative overflow-hidden py-24 sm:py-28 border-t border-white/10">
+    <section
+      id="contact"
+      data-cta
+      data-section="cta"
+      className="relative overflow-hidden border-t border-white/10 py-24 sm:py-28 bg-[#0a0f1d]"
+    >
       {/* 背景：统一的渐变 + 网格 */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(34,211,238,0.14),transparent),radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(168,85,247,0.14),transparent)]" />
-        <div className="absolute inset-0 opacity-25 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[64px_64px]" />
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(rgba(255,255,255,0.3)_1px,transparent_1px)] bg-size-[18px_18px]" />
+      <div data-section-bg className="pointer-events-none absolute inset-0 z-0">
+        {/* 主渐变 */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(56,189,248,0.12),transparent),radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(99,102,241,0.12),transparent)]" />
+        {/* 细网格 */}
+        <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,rgba(180,200,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(180,200,255,0.08)_1px,transparent_1px)] [background-size:64px_64px]" />
+        {/* 点阵 */}
+        <div className="absolute inset-0 opacity-16 [background-image:radial-gradient(rgba(180,200,255,0.22)_1px,transparent_1px)] [background-size:18px_18px]" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div
           data-cta-card
           className="relative rounded-2xl border border-white/12 bg-white/4 p-12 md:p-14 backdrop-blur shadow-[0_30px_140px_rgba(0,0,0,0.55)] overflow-hidden"
         >
           {/* 装饰光晕 */}
-          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-400/15 blur-3xl" />
+          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-cyan-400/18 blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/12 blur-3xl" />
 
           <div className="relative">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs text-white/80 backdrop-blur mb-5">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.9)]" />
-              <span className="tracking-wide">READY</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-xs text-white/80 backdrop-blur mb-5">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]" />
+              <span className="tracking-wide">DEMO / 预约演示</span>
             </div>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl bg-clip-text text-transparent bg-linear-to-r from-cyan-300 via-white to-fuchsia-300">
-              Deploy the cyber experience
+            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl bg-clip-text text-transparent bg-linear-to-r from-cyan-300 via-indigo-300 to-purple-400">
+              申请产品演示
             </h2>
             <p className="mt-3 text-base sm:text-lg text-white/75 max-w-2xl">
-              留下邮箱或手机号，我们会在 24 小时内联系并提供专属演示。
+              留下联系方式，我们将在 24 小时内为您提供专属演示服务。
             </p>
 
             <form
@@ -86,12 +94,12 @@ export function CtaSection() {
                       }
                     }}
                     onBlur={() => setError(validate(contactValue))}
-                    className="h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white outline-none transition focus:border-cyan-300/80 focus:ring-2 focus:ring-cyan-400/30"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white outline-none transition focus:border-cyan-300/70 focus:ring-2 focus:ring-indigo-400/25"
                   />
                 </label>
                 <button
                   type="submit"
-                  className="h-12 shrink-0 rounded-xl bg-linear-to-r from-cyan-300 via-white to-fuchsia-300 px-6 text-sm font-semibold text-black shadow-[0_12px_40px_rgba(34,211,238,0.35)] transition hover:brightness-105"
+                  className="h-12 shrink-0 rounded-xl bg-linear-to-r from-cyan-300 via-indigo-300 to-purple-400 px-6 text-sm font-semibold text-slate-950 shadow-[0_12px_40px_rgba(34,211,238,0.22)] transition hover:brightness-105"
                 >
                   获取演示
                 </button>

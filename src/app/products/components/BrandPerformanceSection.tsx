@@ -97,22 +97,27 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
         ],
         splitNumber: 4,
         axisName: {
-          color: "#94a3b8",
-          fontSize: 12,
+          color: "rgba(255,255,255,0.55)",
+          fontSize: 11,
         },
         splitLine: {
           lineStyle: {
-            color: ["#1f2937", "#1f2937", "#1f2937", "#1f2937"],
+            color: [
+              "rgba(255,255,255,0.08)",
+              "rgba(255,255,255,0.06)",
+              "rgba(255,255,255,0.04)",
+              "rgba(255,255,255,0.02)",
+            ],
           },
         },
         splitArea: {
           areaStyle: {
-            color: ["rgba(15, 23, 42, 0.4)", "rgba(15, 23, 42, 0.2)"],
+            color: ["rgba(56,189,248,0.04)", "rgba(99,102,241,0.02)"],
           },
         },
         axisLine: {
           lineStyle: {
-            color: "#1f2937",
+            color: "rgba(255,255,255,0.08)",
           },
         },
       },
@@ -153,13 +158,22 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
     })) ?? NEGATIVE_WORDS;
 
   const positiveWordOption = useMemo(
-    () => makeWordCloudOption(positiveWords, ["#22d3ee", "#38bdf8", "#67e8f9", "#bae6fd"]),
+    () => makeWordCloudOption(positiveWords, ["#22d3ee", "#38bdf8", "#67e8f9", "#a5f3fc"]),
     [positiveWords]
   );
   const negativeWordOption = useMemo(
-    () => makeWordCloudOption(negativeWords, ["#f43f5e", "#fb7185", "#fecdd3", "#f97316"]),
+    () => makeWordCloudOption(negativeWords, ["#f43f5e", "#fb7185", "#fda4af", "#f97316"]),
     [negativeWords]
   );
+
+  const metrics = [
+    { label: "品牌排名", value: currentBrand ? String(currentBrand.voiceRank) : "--", color: "cyan" },
+    { label: "声量", value: formatNumber(currentBrand?.voiceIndex), color: "indigo" },
+    { label: "提及率", value: formatPercent(currentBrand?.mentionRate), color: "purple" },
+    { label: "首位排行率", value: formatPercent(currentBrand?.top1Rate), color: "pink" },
+    { label: "正向提及率", value: formatPercent(currentBrand?.positiveRate), color: "emerald" },
+    { label: "负向提及率", value: formatPercent(currentBrand?.negativeRate), color: "rose" },
+  ];
 
   return (
     <motion.div
@@ -170,75 +184,93 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
       className="space-y-6"
     >
       <div>
-        <h2 className="text-2xl font-semibold mb-2">{brand}品牌表现</h2>
-        <p className="text-slate-400">聚焦关键指标与核心渠道，观察品牌表现与转化效率。</p>
+        <div className="flex items-center gap-3 mb-3">
+          <div className="h-7 w-1 rounded-full bg-linear-to-b from-indigo-400 to-purple-500" />
+          <h2 className="text-2xl font-semibold text-white">{brand}品牌表现</h2>
+        </div>
+        <p className="text-white/60 ml-4">聚焦关键指标与核心渠道，观察品牌表现与转化效率。</p>
       </div>
 
+      {/* Metrics Grid */}
       <div className="grid md:grid-cols-3 xl:grid-cols-6 gap-4">
-        {[
-          {
-            label: "品牌排名",
-            value: currentBrand ? String(currentBrand.voiceRank) : "--",
-          },
-          {
-            label: "声量",
-            value: formatNumber(currentBrand?.voiceIndex),
-          },
-          {
-            label: "提及率",
-            value: formatPercent(currentBrand?.mentionRate),
-          },
-          {
-            label: "首位排行率",
-            value: formatPercent(currentBrand?.top1Rate),
-          },
-          {
-            label: "正向提及率",
-            value: formatPercent(currentBrand?.positiveRate),
-          },
-          {
-            label: "负向提及率",
-            value: formatPercent(currentBrand?.negativeRate),
-          },
-        ].map((item) => (
-          <div key={item.label} className="rounded-xl border border-slate-800 bg-slate-950/40 p-4">
-            <div className="text-sm text-slate-400">{item.label}</div>
-            <div className="mt-2 text-2xl font-semibold text-slate-100">{item.value}</div>
+        {metrics.map((item) => (
+          <div
+            key={item.label}
+            className="group relative rounded-xl border border-white/12 bg-white/4 p-4 backdrop-blur hover:border-white/20 transition-all duration-200"
+          >
+            <div className="absolute inset-0 rounded-xl bg-[radial-gradient(circle_at_50%_0%,rgba(56,189,248,0.06),transparent_60%)] opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative">
+              <div className="flex items-center gap-1.5 text-sm text-white/50 mb-2">
+                <span
+                  className={`h-1 w-1 rounded-full ${
+                    item.color === "cyan"
+                      ? "bg-cyan-400/60"
+                      : item.color === "indigo"
+                        ? "bg-indigo-400/60"
+                        : item.color === "purple"
+                          ? "bg-purple-400/60"
+                          : item.color === "pink"
+                            ? "bg-pink-400/60"
+                            : item.color === "emerald"
+                              ? "bg-emerald-400/60"
+                              : "bg-rose-400/60"
+                  }`}
+                />
+                {item.label}
+              </div>
+              <div
+                className={`text-2xl font-semibold ${
+                  item.color === "emerald" ? "text-emerald-400" : item.color === "rose" ? "text-rose-400" : "text-white"
+                }`}
+              >
+                {item.value}
+              </div>
+            </div>
           </div>
         ))}
       </div>
 
+      {/* Charts Row */}
       <div className="grid lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-1 rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
-          <div className="text-sm text-slate-400">品牌强度分数</div>
-          <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-2">
-            <ReactECharts option={radarOption} style={{ height: 260 }} />
-          </div>
-        </div>
-        <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
-          <div className="text-sm text-slate-400 mb-4">关键词云</div>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-2">
-              <div className="text-xs text-emerald-300 px-2 pt-2">正向</div>
-              <ReactECharts option={positiveWordOption} style={{ height: 220 }} />
+        {/* Radar Chart */}
+        <div className="lg:col-span-1 relative rounded-2xl border border-white/12 bg-white/4 p-5 backdrop-blur">
+          <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_50%_100%,rgba(99,102,241,0.06),transparent_60%)]" />
+          <div className="relative">
+            <div className="flex items-center gap-2 text-sm text-white/50 mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-indigo-400/60" />
+              品牌强度分数
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-2">
-              <div className="text-xs text-rose-300 px-2 pt-2">负向</div>
-              <ReactECharts option={negativeWordOption} style={{ height: 220 }} />
+            <div className="rounded-xl border border-white/8 bg-black/30 p-2">
+              <ReactECharts option={radarOption} style={{ height: 260 }} />
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
-        <div className="text-sm text-slate-400 mb-4">热门资讯词条</div>
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {(brandInsights?.insights?.topPrompts ?? []).slice(0, 3).map((item) => (
-            <div key={item.query} className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-              <div className="text-slate-100 font-medium">{item.query}</div>
-              <div className="mt-3 text-xs text-slate-400">提及次数：{item.count}</div>
+        {/* Word Clouds */}
+        <div className="lg:col-span-2 relative rounded-2xl border border-white/12 bg-white/4 p-5 backdrop-blur">
+          <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(circle_at_100%_0%,rgba(56,189,248,0.04),transparent_50%)]" />
+          <div className="relative">
+            <div className="flex items-center gap-2 text-sm text-white/50 mb-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400/60" />
+              关键词云
             </div>
-          ))}
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-white/8 bg-black/30 p-3">
+                <div className="flex items-center gap-2 text-xs text-emerald-400 px-1 pb-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  正向关键词
+                </div>
+                <ReactECharts option={positiveWordOption} style={{ height: 220 }} />
+              </div>
+              <div className="rounded-xl border border-white/8 bg-black/30 p-3">
+                <div className="flex items-center gap-2 text-xs text-rose-400 px-1 pb-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                  负向关键词
+                </div>
+                <ReactECharts option={negativeWordOption} style={{ height: 220 }} />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </motion.div>

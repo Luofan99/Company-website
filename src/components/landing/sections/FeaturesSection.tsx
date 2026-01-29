@@ -1,78 +1,77 @@
-export function FeaturesSection() {
-  // 动画注释:
-  // - 入口: 案例卡按顺序入场, 层叠卡片可用 z-index 动态切换
-  // - 交互: 悬停显示光晕, 切换案例时平滑过渡
-  // 初版 timeline (GSAP 伪代码):
-  /*
-    const tl = gsap.timeline();
-    tl.from('[data-feature-card]', { y: 16, opacity: 0, stagger: 0.08 });
-  */
+"use client";
 
+export function FeaturesSection() {
   const cases = [
     {
       id: "01",
-      label: "CASE STUDY 01",
-      title: "AI Search Visibility Lift",
-      desc: "How we shifted brand answers from 'not mentioned' to 'recommended' across major AI assistants.",
-      orb: "bg-[radial-gradient(circle_at_30%_30%,rgba(34,211,238,0.35),transparent_60%)]",
-      shadow: "shadow-[0_20px_120px_rgba(34,211,238,0.12)]",
-      chips: ["GEO baseline audit", "Prompt & entity tuning", "Recall / SOV tracking"],
+      label: "01",
+      title: "AI 可见性提升（GEO）",
+      desc: "在 90 天内，把高意图问题的品牌回答从“未提及”推到“优先推荐”。基于事实证据库（SSOT）让答案稳定、可解释、可复用。",
+      orb: "bg-[radial-gradient(circle_at_30%_30%,rgba(56,189,248,0.32),transparent_60%)]",
+      shadow: "shadow-[0_20px_120px_rgba(34,211,238,0.10)]",
+      chips: ["SSOT 事实库 + 证据链", "15 个核心意图 × 多平台覆盖", "可见性 / 情感 / 风险监测"],
       stats: [
-        { k: "Visibility", v: "↑ --%" },
-        { k: "Mentions", v: "↑ --x" },
-        { k: "Time", v: "-- weeks" },
+        { k: "声量指数", v: "795（第 1）" },
+        { k: "品牌提及率", v: "23.47%" },
+        { k: "负向提及", v: "0%" },
       ],
     },
     {
       id: "02",
-      label: "CASE STUDY 02",
-      title: "Multi-Agent Report Automation",
-      desc: "From manual research to a repeatable pipeline: report agent + chat agent + validation agent.",
-      orb: "bg-[radial-gradient(circle_at_30%_30%,rgba(168,85,247,0.35),transparent_60%)]",
-      shadow: "shadow-[0_20px_120px_rgba(168,85,247,0.12)]",
-      chips: ["Evidence-backed drafts", "Tool routing", "Quality gates"],
+      label: "02",
+      title: "交付体系规模化",
+      desc: "用“基础 → 试点 → 扩大”的三阶段方法，把 GEO 从项目制变成可复制的增长系统：模板化、压力测试、迭代闭环。",
+      orb: "bg-[radial-gradient(circle_at_30%_30%,rgba(99,102,241,0.32),transparent_60%)]",
+      shadow: "shadow-[0_20px_120px_rgba(99,102,241,0.10)]",
+      chips: ["第 1–3 周：意图集 + SSOT 上线", "第 3–6 周：多平台试点 + 风险监测", "第 6–12 周：全量覆盖 + 迭代计划"],
       stats: [
-        { k: "Cycle Time", v: "↓ --%" },
-        { k: "Coverage", v: "↑ -- domains" },
-        { k: "Accuracy", v: "-- / 10" },
+        { k: "交付周期", v: "90 天" },
+        { k: "核心问题达成", v: "15 / 15" },
+        { k: "覆盖平台", v: "3 个（含外溢）" },
       ],
     },
     {
       id: "03",
-      label: "CASE STUDY 03",
-      title: "Monitoring & Trust Layer",
-      desc: "Operational confidence: observability, audit trails, and deterministic checks for every answer.",
-      orb: "bg-[radial-gradient(circle_at_30%_30%,rgba(236,72,153,0.35),transparent_60%)]",
-      shadow: "shadow-[0_20px_120px_rgba(236,72,153,0.12)]",
-      chips: ["Alerts & SLA", "Validation loops", "Security controls"],
+      label: "03",
+      title: "监控与信任层",
+      desc: "建立可观测、可追溯、可审计的运营底座：每个答案都能回溯证据与版本，降低内容风险，支持持续优化。",
+      orb: "bg-[radial-gradient(circle_at_30%_30%,rgba(217,70,239,0.28),transparent_60%)]",
+      shadow: "shadow-[0_20px_120px_rgba(217,70,239,0.10)]",
+      chips: ["全链路日志与审计", "告警阈值 + SLA 监控", "确定性校验与回归测试"],
       stats: [
-        { k: "Incidents", v: "↓ --%" },
-        { k: "Latency", v: "-- ms" },
-        { k: "Audit", v: "100% logged" },
+        { k: "正向提及率", v: "21.43%" },
+        { k: "首位排行率", v: "17.35%" },
+        { k: "先发优势", v: "6–12 个月" },
       ],
     },
   ];
 
   return (
-    <section id="case" data-features className="relative overflow-hidden py-24 sm:py-28 border-t border-white/10">
+    <section
+      id="casestudies"
+      data-casestudies
+      data-features
+      data-section="cases"
+      className="relative overflow-hidden py-24 sm:py-28 border-t border-white/10 bg-[#0a0f1d]"
+    >
       {/* 背景：统一的渐变 + 网格 */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(34,211,238,0.14),transparent),radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(168,85,247,0.14),transparent)]" />
-        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px]" />
-        <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:18px_18px]" />
+      <div data-section-bg className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_0%,rgba(56,189,248,0.12),transparent),radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(99,102,241,0.12),transparent)]" />
+        <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,rgba(180,200,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(180,200,255,0.08)_1px,transparent_1px)] [background-size:64px_64px]" />
+        <div className="absolute inset-0 opacity-16 [background-image:radial-gradient(rgba(180,200,255,0.22)_1px,transparent_1px)] [background-size:18px_18px]" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs text-white/80 backdrop-blur mb-5">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.9)]" />
-            <span className="tracking-wide">CASE STUDIES</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-xs text-white/80 backdrop-blur mb-5">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(34,211,238,0.6)]" />
+            <span className="tracking-wide">CASE STUDIES / 案例研究</span>
           </div>
-          <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-white to-fuchsia-300">
-            Real outcomes, cyber presentation
+          <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-400">
+            领先快消品牌GEO优化案例
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-white/75 max-w-2xl">
-            Pin one screen, switch stories. Replace placeholders later — the layout stays cinematic.
+          <p className="mt-3 text-base sm:text-lg text-white/75">
+            用数据证明增长 - 真实客户场景下的 AI 可见性提升实践，从策略到落地，全程可追溯、可复制。
           </p>
         </div>
 
@@ -80,9 +79,9 @@ export function FeaturesSection() {
           {cases.map((c) => (
             <div
               key={c.id}
-              data-feature-card
+              data-case-card
               className={[
-                "absolute inset-0 rounded-2xl border border-white/12",
+                "absolute inset-0 rounded-2xl border border-white/12 will-change-transform",
                 "bg-white/[0.04] p-10 backdrop-blur",
                 c.shadow,
               ].join(" ")}
@@ -93,7 +92,7 @@ export function FeaturesSection() {
                   <h3 className="mt-4 text-3xl md:text-4xl font-semibold">{c.title}</h3>
                   <p className="mt-4 text-white/60 text-lg max-w-2xl">{c.desc}</p>
 
-                  {/* 轻量“指标”占位：看起来像真实案例，但你后面再填数值 */}
+                  {/* 指标：短、硬、可被快速扫读 */}
                   <div className="mt-6 flex flex-wrap gap-3">
                     {c.stats.map((s) => (
                       <div key={s.k} className="rounded-xl border border-white/10 bg-black/30 px-4 py-2">
