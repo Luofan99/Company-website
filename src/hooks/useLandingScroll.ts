@@ -39,7 +39,8 @@ export function useLandingScroll(root: React.RefObject<HTMLDivElement | null>) {
 
       // Features / Case Studies 区域：滚动时在固定舞台中依次切换卡片
       if (features && featureCards.length > 0) {
-        const featureScrollEnd = () => pauseDistance() * Math.max(1, featureCards.length);
+        // 每次过渡对应一次滚动段，避免尾部空段导致卡片停在异常位置
+        const featureScrollEnd = () => pauseDistance() * Math.max(1, featureCards.length - 1);
 
         // 初始状态：第一张高亮，其余轻微缩放 & 透明
         featureCards.forEach((card, index) => {

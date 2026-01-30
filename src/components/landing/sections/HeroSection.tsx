@@ -147,7 +147,7 @@ export function HeroSection() {
 
         {/* H2 / Slogan */}
         <div data-hero-slogan className="mt-12 flex flex-col items-center gap-3">
-          <h2 className="text-3xl md:text-5xl font-medium tracking-[0.2em]">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-[0.2em]">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-500 animate-gradient">
               FROM INSIGHT TO IMPACT
             </span>

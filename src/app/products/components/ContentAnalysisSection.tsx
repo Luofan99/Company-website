@@ -87,7 +87,7 @@ export default function ContentAnalysisSection({ brand, brandInsights, reference
       <div>
         <div className="flex items-center gap-3 mb-3">
           <div className="h-7 w-1 rounded-full bg-linear-to-b from-purple-400 to-pink-500" />
-          <h2 className="text-2xl font-semibold text-white">{brand}内容分析</h2>
+          <h2 className="text-2xl font-semibold text-white">内容分析</h2>
         </div>
         <p className="text-white/60 ml-4">围绕内容结构与触达效率，识别高表现素材与优化方向。</p>
       </div>

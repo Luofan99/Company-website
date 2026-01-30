@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import ReactECharts from "echarts-for-react";
-import "echarts-wordcloud";
 
 type BrandPerformanceSectionProps = {
   brand: string;
@@ -81,6 +80,10 @@ const makeWordCloudOption = (words: Array<{ name: string; value: number }>, pale
 });
 
 export default function BrandPerformanceSection({ brand, voiceRankData, brandInsights }: BrandPerformanceSectionProps) {
+  useEffect(() => {
+    void import("echarts-wordcloud");
+  }, []);
+
   const currentBrand = useMemo(() => voiceRankData.find((item) => item.brand === brand), [brand, voiceRankData]);
   const formatPercent = (value?: number) => (value === undefined ? "--" : `${(value * 100).toFixed(1)}%`);
   const formatNumber = (value?: number, digits = 2) => (value === undefined ? "--" : value.toFixed(digits));

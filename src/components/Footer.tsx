@@ -1,4 +1,5 @@
 import NextImage from "next/image";
+import Link from "next/link";
 
 export default function Footer() {
   return (
@@ -62,7 +63,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <a href="/products" className="hover:text-cyan-300 transition-colors">
                   ZingLens
                 </a>
               </li>
@@ -84,19 +85,19 @@ export default function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/50 mb-4">响指智能</h3>
             <ul className="space-y-2 text-sm text-white/45">
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <Link href="/about" className="hover:text-cyan-300 transition-colors">
                   关于我们
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <Link href="/news" className="hover:text-cyan-300 transition-colors">
                   行业资讯
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <Link href="/#casestudies" className="hover:text-cyan-300 transition-colors">
                   用户案例
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#" className="hover:text-cyan-300 transition-colors">
