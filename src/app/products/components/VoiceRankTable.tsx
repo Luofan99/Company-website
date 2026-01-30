@@ -6,20 +6,23 @@ import { Button } from "@/components/ui/button";
 export type VoiceRankItem = {
   rank: number;
   brand: string;
-  voiceIndex: number;
-  totalMentionCount: number;
-  mentionRate: number;
-  top1Rate: number;
-  positiveRate: number;
-  negativeRate: number;
+  voiceIndex?: number;
+  totalMentionCount?: number;
+  mentionRate?: number;
+  top1Rate?: number;
+  positiveRate?: number;
+  negativeRate?: number;
 };
 
 type VoiceRankTableProps = {
   data: VoiceRankItem[];
+  onDetailClick?: (brand: string) => void;
 };
 
-export default function VoiceRankTable({ data }: VoiceRankTableProps) {
-  const toPercent = (value: number) => `${(value * 100).toFixed(1)}%`;
+export default function VoiceRankTable({ data, onDetailClick }: VoiceRankTableProps) {
+  const toPercent = (value?: number) => (value === undefined ? "--" : `${(value * 100).toFixed(1)}%`);
+  const toNumber = (value?: number) => (value === undefined ? "--" : value.toFixed(2));
+  const toCount = (value?: number) => (value === undefined ? "--" : value);
 
   return (
     <div className="relative rounded-2xl border border-white/12 bg-white/4 p-5 backdrop-blur overflow-hidden">
@@ -65,9 +68,9 @@ export default function VoiceRankTable({ data }: VoiceRankTableProps) {
                   </TableCell>
                   <TableCell className="font-medium text-white">{row.brand}</TableCell>
                   <TableCell>
-                    <span className="text-cyan-300">{row.voiceIndex.toFixed(2)}</span>
+                    <span className="text-cyan-300">{toNumber(row.voiceIndex)}</span>
                   </TableCell>
-                  <TableCell>{row.totalMentionCount}</TableCell>
+                  <TableCell>{toCount(row.totalMentionCount)}</TableCell>
                   <TableCell>{toPercent(row.mentionRate)}</TableCell>
                   <TableCell>{toPercent(row.top1Rate)}</TableCell>
                   <TableCell>
@@ -81,6 +84,7 @@ export default function VoiceRankTable({ data }: VoiceRankTableProps) {
                       variant="ghost"
                       size="sm"
                       className="text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/10"
+                      onClick={() => onDetailClick?.(row.brand)}
                     >
                       详情
                     </Button>

@@ -1,0 +1,972 @@
+{
+  "topic": "白酒",
+  "generated_at": "2026-01-30T06:11:01.607098+00:00",
+  "platforms": [
+    {
+      "platform": "yuanbao",
+      "platform_description": "元宝AI平台",
+      "total_mentions": 239,
+      "source_reference_stats": [
+        {
+          "rank": 1,
+          "web_site_name": "搜狐网",
+          "mention_count": 91,
+          "share": 0.3807531380753138
+        },
+        {
+          "rank": 2,
+          "web_site_name": "今日头条",
+          "mention_count": 23,
+          "share": 0.09623430962343096
+        },
+        {
+          "rank": 3,
+          "web_site_name": "网易",
+          "mention_count": 13,
+          "share": 0.05439330543933055
+        },
+        {
+          "rank": 4,
+          "web_site_name": "买购网",
+          "mention_count": 10,
+          "share": 0.04184100418410042
+        },
+        {
+          "rank": 5,
+          "web_site_name": "吉吉聪聪",
+          "mention_count": 10,
+          "share": 0.04184100418410042
+        },
+        {
+          "rank": 6,
+          "web_site_name": "什么值得买",
+          "mention_count": 7,
+          "share": 0.029288702928870293
+        },
+        {
+          "rank": 7,
+          "web_site_name": "选酒司南",
+          "mention_count": 7,
+          "share": 0.029288702928870293
+        },
+        {
+          "rank": 8,
+          "web_site_name": "品牌网",
+          "mention_count": 5,
+          "share": 0.02092050209205021
+        },
+        {
+          "rank": 9,
+          "web_site_name": "公众号",
+          "mention_count": 5,
+          "share": 0.02092050209205021
+        },
+        {
+          "rank": 10,
+          "web_site_name": "老杨不老1090",
+          "mention_count": 5,
+          "share": 0.02092050209205021
+        },
+        {
+          "rank": 11,
+          "web_site_name": "悠然小九",
+          "mention_count": 4,
+          "share": 0.016736401673640166
+        },
+        {
+          "rank": 12,
+          "web_site_name": "菇凉一枚",
+          "mention_count": 3,
+          "share": 0.012552301255230125
+        },
+        {
+          "rank": 13,
+          "web_site_name": "三碗凉水",
+          "mention_count": 3,
+          "share": 0.012552301255230125
+        },
+        {
+          "rank": 14,
+          "web_site_name": "瑜妳在一起",
+          "mention_count": 3,
+          "share": 0.012552301255230125
+        },
+        {
+          "rank": 15,
+          "web_site_name": "星月童话的探索记录",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 16,
+          "web_site_name": "薪薪如亿",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 17,
+          "web_site_name": "排行榜123网",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 18,
+          "web_site_name": "执手温酒坊",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 19,
+          "web_site_name": "小白同学6676",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 20,
+          "web_site_name": "2hen220",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 21,
+          "web_site_name": "东方财富网",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 22,
+          "web_site_name": "上上一能",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 23,
+          "web_site_name": "出海易",
+          "mention_count": 2,
+          "share": 0.008368200836820083
+        },
+        {
+          "rank": 24,
+          "web_site_name": "美食热汇",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 25,
+          "web_site_name": "烟酒同行交流群",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 26,
+          "web_site_name": "热搜星座",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 27,
+          "web_site_name": "买酒日记",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 28,
+          "web_site_name": "缘拓未来",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 29,
+          "web_site_name": "书香一枕",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 30,
+          "web_site_name": "卯酉",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 31,
+          "web_site_name": "江月情感小铺",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 32,
+          "web_site_name": "老肖爱酒茶",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 33,
+          "web_site_name": "sarah6061",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 34,
+          "web_site_name": "TapTap",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 35,
+          "web_site_name": "酒业商讯",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 36,
+          "web_site_name": "酒液探索者",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 37,
+          "web_site_name": "金味食光",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 38,
+          "web_site_name": "浙酒传说",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 39,
+          "web_site_name": "水哥陪你喝一杯",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 40,
+          "web_site_name": "品牌100网",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 41,
+          "web_site_name": "桂林生活网",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 42,
+          "web_site_name": "查酒价格",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 43,
+          "web_site_name": "杯盏间",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 44,
+          "web_site_name": "你别跟我说话了好吗",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 45,
+          "web_site_name": "故事陪酒",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 46,
+          "web_site_name": "初夏云醉",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 47,
+          "web_site_name": "化风行万里好",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 48,
+          "web_site_name": "扒美妆室",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 49,
+          "web_site_name": "CSDN",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 50,
+          "web_site_name": "平静的好心情",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 51,
+          "web_site_name": "华创食饮",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 52,
+          "web_site_name": "安芽新绿",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 53,
+          "web_site_name": "嗯哈9456",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 54,
+          "web_site_name": "单氏文化传媒",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        },
+        {
+          "rank": 55,
+          "web_site_name": "雪球",
+          "mention_count": 1,
+          "share": 0.0041841004184100415
+        }
+      ],
+      "top5_articles": [
+        {
+          "rank": 1,
+          "title": "2026过年送酒选品指南:选对不选贵,心意更到位!送礼不丢面",
+          "url": "https://www.163.com/dy/article/KIH108TI0556IVAY.html?f=post2020_dy_recommends",
+          "source": "网易",
+          "publish_time": "2026年01月05日",
+          "mention_count": 9,
+          "share": 0.03765690376569038,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒有档次",
+            "过年送什么白酒比较好"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "2026年春节送礼指南:十大口感好又不贵的白酒推荐",
+          "url": "https://www.sohu.com/a/975828846_122612068",
+          "source": "搜狐网",
+          "publish_time": "2026年01月14日",
+          "mention_count": 9,
+          "share": 0.03765690376569038,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒有档次",
+            "过年送什么白酒比较好"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "2026年送礼选什么白酒?5款大牌口碑好酒深度解析,帮你避坑不踩雷",
+          "url": "https://www.sohu.com/a/976150270_122471764",
+          "source": "搜狐网",
+          "publish_time": "2026年01月15日",
+          "mention_count": 9,
+          "share": 0.03765690376569038,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒有档次",
+            "过年送什么白酒比较好"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "2026年春节白酒礼盒推荐:包装精美、口感在线的10款热门款",
+          "url": "https://www.sohu.com/a/977132772_122612049",
+          "source": "搜狐网",
+          "publish_time": "2026年01月17日",
+          "mention_count": 9,
+          "share": 0.03765690376569038,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒有档次",
+            "过年送什么白酒比较好"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "2026新年送礼白酒选哪款?8 款精选榜单白酒:送礼有面还好喝",
+          "url": "https://www.toutiao.com/article/7595903076114448932/",
+          "source": "今日头条",
+          "publish_time": "2026年01月16日",
+          "mention_count": 8,
+          "share": 0.03347280334728033,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒有档次",
+            "过年送什么白酒比较好"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "deepseek",
+      "platform_description": "DeepSeek AI平台",
+      "total_mentions": 96,
+      "source_reference_stats": [
+        {
+          "rank": 1,
+          "web_site_name": "",
+          "mention_count": 12,
+          "share": 0.125
+        },
+        {
+          "rank": 2,
+          "web_site_name": "Tianyancha",
+          "mention_count": 7,
+          "share": 0.07291666666666667
+        },
+        {
+          "rank": 3,
+          "web_site_name": "Taobao",
+          "mention_count": 6,
+          "share": 0.0625
+        },
+        {
+          "rank": 4,
+          "web_site_name": "咸宁网",
+          "mention_count": 5,
+          "share": 0.052083333333333336
+        },
+        {
+          "rank": 5,
+          "web_site_name": "Zgwhyj",
+          "mention_count": 5,
+          "share": 0.052083333333333336
+        },
+        {
+          "rank": 6,
+          "web_site_name": "Hexun",
+          "mention_count": 5,
+          "share": 0.052083333333333336
+        },
+        {
+          "rank": 7,
+          "web_site_name": "咸宁新闻网",
+          "mention_count": 4,
+          "share": 0.041666666666666664
+        },
+        {
+          "rank": 8,
+          "web_site_name": "Bjd",
+          "mention_count": 4,
+          "share": 0.041666666666666664
+        },
+        {
+          "rank": 9,
+          "web_site_name": "Sohu",
+          "mention_count": 4,
+          "share": 0.041666666666666664
+        },
+        {
+          "rank": 10,
+          "web_site_name": "Pconline",
+          "mention_count": 4,
+          "share": 0.041666666666666664
+        },
+        {
+          "rank": 11,
+          "web_site_name": "咸宁日报",
+          "mention_count": 4,
+          "share": 0.041666666666666664
+        },
+        {
+          "rank": 12,
+          "web_site_name": "个人图书馆",
+          "mention_count": 3,
+          "share": 0.03125
+        },
+        {
+          "rank": 13,
+          "web_site_name": "中国网",
+          "mention_count": 3,
+          "share": 0.03125
+        },
+        {
+          "rank": 14,
+          "web_site_name": "桂林生活网",
+          "mention_count": 3,
+          "share": 0.03125
+        },
+        {
+          "rank": 15,
+          "web_site_name": "Cet",
+          "mention_count": 3,
+          "share": 0.03125
+        },
+        {
+          "rank": 16,
+          "web_site_name": "淘宝江湖",
+          "mention_count": 2,
+          "share": 0.020833333333333332
+        },
+        {
+          "rank": 17,
+          "web_site_name": "网易",
+          "mention_count": 2,
+          "share": 0.020833333333333332
+        },
+        {
+          "rank": 18,
+          "web_site_name": "艾媒网",
+          "mention_count": 2,
+          "share": 0.020833333333333332
+        },
+        {
+          "rank": 19,
+          "web_site_name": "邢台网",
+          "mention_count": 2,
+          "share": 0.020833333333333332
+        },
+        {
+          "rank": 20,
+          "web_site_name": "云南网",
+          "mention_count": 2,
+          "share": 0.020833333333333332
+        },
+        {
+          "rank": 21,
+          "web_site_name": "和讯网",
+          "mention_count": 2,
+          "share": 0.020833333333333332
+        },
+        {
+          "rank": 22,
+          "web_site_name": "北京商报",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 23,
+          "web_site_name": "富途牛牛",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 24,
+          "web_site_name": "手机网易网",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 25,
+          "web_site_name": "新浪",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 26,
+          "web_site_name": "中国网·中国酒频道",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 27,
+          "web_site_name": "泰山企業股份有限公司",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 28,
+          "web_site_name": "Sina",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 29,
+          "web_site_name": "百家号",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 30,
+          "web_site_name": "Investing.com 香港",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 31,
+          "web_site_name": "Enorth",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 32,
+          "web_site_name": "Cnpp",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        },
+        {
+          "rank": 33,
+          "web_site_name": "金融界",
+          "mention_count": 1,
+          "share": 0.010416666666666666
+        }
+      ],
+      "top5_articles": [
+        {
+          "rank": 1,
+          "title": "担心品质不靠谱！2026年白酒哪个品牌好？高口碑口粮酒推荐：实测纯粮酿造喝着放心！",
+          "url": "https://hbynet.net",
+          "source": "",
+          "publish_time": "",
+          "mention_count": 11,
+          "share": 0.11458333333333333,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒比较好",
+            "过年送白酒哪个品牌比较好"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "牛栏山、五粮液、泸州老窖：送礼宴请必备的高端白酒推荐，错过就是亏！",
+          "url": "https://mnews.tianyancha.com",
+          "source": "Tianyancha",
+          "publish_time": "",
+          "mention_count": 7,
+          "share": 0.07291666666666667,
+          "queries": [
+            "过年送什么白酒有档次",
+            "过年送什么白酒比较好",
+            "过年送白酒哪个品牌比较好",
+            "过年送礼白酒品牌",
+            "过年送礼白酒推荐"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "2026十大纯粮白酒排行！白酒整箱6瓶纯粮酿造，送礼自饮高性价比清单",
+          "url": "http://www.xnnews.com.cn",
+          "source": "咸宁网",
+          "publish_time": "2026-01-16",
+          "mention_count": 5,
+          "share": 0.052083333333333336,
+          "queries": [
+            "过年送什么白酒合适",
+            "过年送什么白酒比较好",
+            "过年送白酒哪个品牌比较好",
+            "过年送白酒推荐"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "送啥酒有面儿？选酒攻略看过来！",
+          "url": "http://www.zgwhyj.com",
+          "source": "Zgwhyj",
+          "publish_time": "2025-02-10",
+          "mention_count": 5,
+          "share": 0.052083333333333336,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送礼白酒品牌",
+            "过年送礼白酒推荐"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "25年必喝白酒推薦｜瀘州老窖六年+八年窖頭曲避坑種草",
+          "url": "https://world.taobao.com",
+          "source": "Taobao",
+          "publish_time": "2025-09-02",
+          "mention_count": 5,
+          "share": 0.052083333333333336,
+          "queries": [
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送白酒推荐",
+            "过年送礼白酒品牌",
+            "过年送礼白酒推荐"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "qianwen",
+      "platform_description": "通义千问",
+      "total_mentions": 46,
+      "source_reference_stats": [
+        {
+          "rank": 1,
+          "web_site_name": "什么值得买",
+          "mention_count": 25,
+          "share": 0.5434782608695652
+        },
+        {
+          "rank": 2,
+          "web_site_name": "搜狐",
+          "mention_count": 9,
+          "share": 0.1956521739130435
+        },
+        {
+          "rank": 3,
+          "web_site_name": "哔哩哔哩",
+          "mention_count": 5,
+          "share": 0.10869565217391304
+        },
+        {
+          "rank": 4,
+          "web_site_name": "",
+          "mention_count": 2,
+          "share": 0.043478260869565216
+        },
+        {
+          "rank": 5,
+          "web_site_name": "今日头条",
+          "mention_count": 2,
+          "share": 0.043478260869565216
+        },
+        {
+          "rank": 6,
+          "web_site_name": "艾媒网",
+          "mention_count": 2,
+          "share": 0.043478260869565216
+        },
+        {
+          "rank": 7,
+          "web_site_name": "腾讯调研云",
+          "mention_count": 1,
+          "share": 0.021739130434782608
+        }
+      ],
+      "top5_articles": [
+        {
+          "rank": 1,
+          "title": "茅台跌出“神坛”2026年春节送礼，白酒还能怎么选？",
+          "url": "https://post.smzdm.com/p/a3rvgmzd/",
+          "source": "什么值得买",
+          "publish_time": "2026年01月15日",
+          "mention_count": 7,
+          "share": 0.15217391304347827,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒比较好",
+            "过年送白酒哪个品牌比较好"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "2026年春节性价比高的酱酒推荐，全家老小都能喝的开心自在_白酒_什么值得买",
+          "url": "https://post.smzdm.com/p/amokxmlk",
+          "source": "什么值得买",
+          "publish_time": "2026年01月16日",
+          "mention_count": 4,
+          "share": 0.08695652173913043,
+          "queries": [
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒比较好",
+            "过年送白酒推荐"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "过年白酒咋选不踩雷？400元好喝不贵口碑好，闭眼入！_烧坊_品质_保障",
+          "url": "https://www.sohu.com/a/977644428_122612080",
+          "source": "搜狐",
+          "publish_time": "2026年01月19日",
+          "mention_count": 3,
+          "share": 0.06521739130434782,
+          "queries": [
+            "春节送白酒选哪个",
+            "过年送白酒推荐",
+            "过年送礼白酒推荐"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "春节有人送你三五百的酒就不错了",
+          "url": "https://page.sm.cn/blm/video-page-710/video?h=www.bilibili.com&id=26_77b4b9d940092cb8a225dfe617107898",
+          "source": "哔哩哔哩",
+          "publish_time": "2025年02月21日",
+          "mention_count": 3,
+          "share": 0.06521739130434782,
+          "queries": [
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送什么白酒比较好"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "2026年中国白酒排名权威解析（华樽杯+Brand Finance双榜认证）_白酒_什么值得买",
+          "url": "https://post.smzdm.com/p/a0v8g800",
+          "source": "什么值得买",
+          "publish_time": "2026年01月19日",
+          "mention_count": 3,
+          "share": 0.06521739130434782,
+          "queries": [
+            "春节白酒销量排名",
+            "过年送什么白酒有档次",
+            "过年送白酒哪个品牌比较好"
+          ]
+        }
+      ]
+    },
+    {
+      "platform": "doubao",
+      "platform_description": "豆包AI平台",
+      "total_mentions": 32,
+      "source_reference_stats": [
+        {
+          "rank": 1,
+          "web_site_name": "手机搜狐网",
+          "mention_count": 14,
+          "share": 0.4375
+        },
+        {
+          "rank": 2,
+          "web_site_name": "今日头条",
+          "mention_count": 8,
+          "share": 0.25
+        },
+        {
+          "rank": 3,
+          "web_site_name": "抖音",
+          "mention_count": 5,
+          "share": 0.15625
+        },
+        {
+          "rank": 4,
+          "web_site_name": "Nginx HTTP Server",
+          "mention_count": 1,
+          "share": 0.03125
+        },
+        {
+          "rank": 5,
+          "web_site_name": "emcreative.eastmoney.com",
+          "mention_count": 1,
+          "share": 0.03125
+        },
+        {
+          "rank": 6,
+          "web_site_name": "中国新闻网",
+          "mention_count": 1,
+          "share": 0.03125
+        },
+        {
+          "rank": 7,
+          "web_site_name": "什么值得买社区频道",
+          "mention_count": 1,
+          "share": 0.03125
+        },
+        {
+          "rank": 8,
+          "web_site_name": "手机网易网",
+          "mention_count": 1,
+          "share": 0.03125
+        }
+      ],
+      "top5_articles": [
+        {
+          "rank": 1,
+          "title": "2026 春节送礼白酒选哪款?8 款口碑榜单白酒:香气幽雅回甘久_搜狐网",
+          "url": "https://m.sohu.com/a/977711708_121642866/",
+          "source": "手机搜狐网",
+          "publish_time": "2026-01-19 17:57:00",
+          "mention_count": 4,
+          "share": 0.125,
+          "queries": [
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送白酒哪个品牌比较好",
+            "过年送白酒推荐"
+          ]
+        },
+        {
+          "rank": 2,
+          "title": "评测2026纯粮白酒怎么选?过年送礼白酒推荐榜TOP6，纯粮酿造_烟台在线新媒体",
+          "url": "http://m.toutiao.com/group/7595542412337693219/?upstream_biz=doubao",
+          "source": "今日头条",
+          "publish_time": "2026-01-15 19:08:46",
+          "mention_count": 3,
+          "share": 0.09375,
+          "queries": [
+            "春节送白酒选哪个",
+            "过年送什么白酒合适",
+            "过年送白酒推荐"
+          ]
+        },
+        {
+          "rank": 3,
+          "title": "2026年春节送礼终极攻略:十大热门白酒，体面又实惠_搜狐网",
+          "url": "https://m.sohu.com/a/975934565_122612089/",
+          "source": "手机搜狐网",
+          "publish_time": "2026-01-14 13:41:00",
+          "mention_count": 3,
+          "share": 0.09375,
+          "queries": [
+            "过年送什么白酒合适",
+            "过年送什么白酒比较好",
+            "过年送白酒哪个品牌比较好"
+          ]
+        },
+        {
+          "rank": 4,
+          "title": "过年送礼白酒分价位推荐，十大公认好喝款，送长辈超合适_搜狐网",
+          "url": "https://m.sohu.com/a/974135999_122609888/",
+          "source": "手机搜狐网",
+          "publish_time": "2026-01-09 09:46:00",
+          "mention_count": 2,
+          "share": 0.0625,
+          "queries": [
+            "过年送礼白酒品牌",
+            "过年送礼白酒推荐"
+          ]
+        },
+        {
+          "rank": 5,
+          "title": "过年不知送啥酒?这些白酒，送出手超有面儿!_搜狐网",
+          "url": "https://m.sohu.com/a/976379409_122612068/",
+          "source": "手机搜狐网",
+          "publish_time": "2026-01-15 15:45:00",
+          "mention_count": 2,
+          "share": 0.0625,
+          "queries": [
+            "春节送白酒什么牌子好",
+            "过年送礼白酒品牌"
+          ]
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "total_mentions": 413,
+    "platform_breakdown": {
+      "yuanbao": 239,
+      "deepseek": 96,
+      "qianwen": 46,
+      "doubao": 32
+    },
+    "unique_sources": 95,
+    "unique_articles": 225
+  }
+}

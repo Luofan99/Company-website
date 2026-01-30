@@ -13,27 +13,68 @@ type ContentAnalysisSectionProps = {
       useCases?: string[];
     };
   };
+  referenceStats?: {
+    total_mentions: number;
+    source_reference_stats: Array<{
+      rank: number;
+      web_site_name: string;
+      mention_count: number;
+      share: number;
+    }>;
+    top5_articles: Array<{
+      rank: number;
+      title: string;
+      url: string;
+      source: string;
+      publish_time: string;
+      mention_count: number;
+      share: number;
+      queries: string[];
+    }>;
+  };
 };
 
-export default function ContentAnalysisSection({ brand, brandInsights }: ContentAnalysisSectionProps) {
+export default function ContentAnalysisSection({ brand, brandInsights, referenceStats }: ContentAnalysisSectionProps) {
   const sourceTagCounts = (brandInsights?.evidence?.categoryTags ?? []).reduce((acc, tag) => {
     acc.set(tag, (acc.get(tag) ?? 0) + 1);
     return acc;
   }, new Map<string, number>());
 
-  const sourceRank = Array.from(sourceTagCounts.entries())
-    .map(([name, mentions]) => ({ name, mentions }))
+  const fallbackSourceRank = Array.from(sourceTagCounts.entries())
+    .map(([name, mentions]) => ({ name, mentions, share: undefined as number | undefined }))
     .sort((a, b) => b.mentions - a.mentions)
     .slice(0, 8);
-  const totalMentions = sourceRank.reduce((sum, item) => sum + item.mentions, 0);
+  const referenceSourceRank =
+    referenceStats?.source_reference_stats?.map((item) => ({
+      name: item.web_site_name?.trim() ? item.web_site_name : "未知来源",
+      mentions: item.mention_count,
+      share: item.share,
+      rank: item.rank,
+    })) ?? [];
+  const sourceRank = referenceSourceRank.length
+    ? [...referenceSourceRank].sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)).slice(0, 8)
+    : fallbackSourceRank;
+  const totalMentions = referenceStats?.total_mentions ?? sourceRank.reduce((sum, item) => sum + item.mentions, 0);
 
-  const topArticles = (brandInsights?.insights?.topPrompts ?? []).slice(0, 5).map((prompt, index) => ({
+  const referenceArticles =
+    referenceStats?.top5_articles?.map((article, index) => ({
+      id: `${article.title}-${index}`,
+      title: article.title,
+      url: article.url || "暂无",
+      tags: article.queries ?? [],
+      cites: article.mention_count,
+      source: article.source,
+      publishTime: article.publish_time,
+      rank: article.rank,
+    })) ?? [];
+  const fallbackArticles = (brandInsights?.insights?.topPrompts ?? []).slice(0, 5).map((prompt, index) => ({
     id: `${prompt.query}-${index}`,
     title: prompt.query,
     url: "暂无",
     tags: (brandInsights?.evidence?.categoryTags ?? []).slice(0, 3),
     cites: prompt.count,
   }));
+  const topArticles = referenceArticles.length ? referenceArticles : fallbackArticles;
 
   return (
     <motion.div
@@ -88,7 +129,11 @@ export default function ContentAnalysisSection({ brand, brandInsights }: Content
                       <TableCell>{row.mentions}</TableCell>
                       <TableCell className="text-right">
                         <span className="text-purple-300">
-                          {totalMentions ? `${((row.mentions / totalMentions) * 100).toFixed(1)}%` : "--"}
+                          {row.share !== undefined
+                            ? `${(row.share * 100).toFixed(1)}%`
+                            : totalMentions
+                              ? `${((row.mentions / totalMentions) * 100).toFixed(1)}%`
+                              : "--"}
                         </span>
                       </TableCell>
                     </TableRow>

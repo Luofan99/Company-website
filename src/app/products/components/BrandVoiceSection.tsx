@@ -6,16 +6,17 @@ type BrandVoiceSectionProps = {
   voiceRankData: Array<{
     voiceRank: number;
     brand: string;
-    voiceIndex: number;
-    totalMentionCount: number;
-    mentionRate: number;
-    top1Rate: number;
-    positiveRate: number;
-    negativeRate: number;
+    voiceIndex?: number;
+    totalMentionCount?: number;
+    mentionRate?: number;
+    top1Rate?: number;
+    positiveRate?: number;
+    negativeRate?: number;
   }>;
+  onBrandDetail?: (brand: string) => void;
 };
 
-export default function BrandVoiceSection({ brand, voiceRankData }: BrandVoiceSectionProps) {
+export default function BrandVoiceSection({ brand, voiceRankData, onBrandDetail }: BrandVoiceSectionProps) {
   const rankData: VoiceRankItem[] = voiceRankData.map((item) => ({
     rank: item.voiceRank,
     brand: item.brand,
@@ -43,7 +44,7 @@ export default function BrandVoiceSection({ brand, voiceRankData }: BrandVoiceSe
         <p className="text-white/60 ml-4">从全域声量与口碑分布出发，识别影响品牌心智的关键触点。</p>
       </div>
 
-      <VoiceRankTable data={rankData} />
+      <VoiceRankTable data={rankData} onDetailClick={onBrandDetail} />
     </motion.div>
   );
 }

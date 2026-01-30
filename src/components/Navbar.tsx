@@ -61,13 +61,13 @@ export default function Navbar() {
       <div className="container mx-auto px-4 flex justify-between items-center">
         <Link href="/" className="flex items-center">
           <NextImage
-            src="/ZingNEX-logo-name-new.svg"
+            src="/images/logos/ZingNEX-white.svg"
             alt="响指智能"
-            width={120}
-            height={40}
+            width={160}
+            height={48}
             priority
             className="object-contain"
-            style={{ width: 120, height: 40 }}
+            style={{ width: 160, height: 48 }}
           />
         </Link>
         <div className="hidden md:flex gap-8 items-center text-white/70">

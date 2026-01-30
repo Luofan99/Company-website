@@ -1,3 +1,5 @@
+import NextImage from "next/image";
+
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#0a0f1d] border-t border-white/10 py-12">
@@ -15,9 +17,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-10">
           {/* 品牌 */}
           <div className="md:col-span-5 text-center md:text-left">
-            <h2 className="text-2xl font-semibold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-indigo-300 to-purple-400 inline-block mb-3">
-              ZingNEX 响指智能
-            </h2>
+            <div className="inline-flex items-center mb-4">
+              <NextImage
+                src="/images/logos/ZingNEX-white.svg"
+                alt="ZingNEX 响指智能"
+                width={180}
+                height={54}
+                className="object-contain"
+                style={{ width: 180, height: 54 }}
+              />
+            </div>
             <p className="text-white/70 leading-relaxed mb-6">
               重新定义品牌在 AI 时代的竞争力
               <br />

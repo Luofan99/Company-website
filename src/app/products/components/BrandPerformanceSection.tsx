@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import ReactECharts from "echarts-for-react";
@@ -8,11 +10,11 @@ type BrandPerformanceSectionProps = {
   voiceRankData: Array<{
     voiceRank: number;
     brand: string;
-    voiceIndex: number;
-    mentionRate: number;
-    top1Rate: number;
-    positiveRate: number;
-    negativeRate: number;
+    voiceIndex?: number;
+    mentionRate?: number;
+    top1Rate?: number;
+    positiveRate?: number;
+    negativeRate?: number;
   }>;
   brandInsights?: {
     insights?: {

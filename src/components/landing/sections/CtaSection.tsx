@@ -6,8 +6,11 @@ const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 const phoneRegex = /^(\+?\d{1,4}[\s-]?)?(\d[\s-]?){7,14}\d$/;
 
 export function CtaSection() {
+  const [nameValue, setNameValue] = useState("");
   const [contactValue, setContactValue] = useState("");
   const [error, setError] = useState("");
+  const [submitState, setSubmitState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [submitMessage, setSubmitMessage] = useState("");
 
   const validate = (value: string) => {
     if (!value.trim()) {
@@ -19,10 +22,42 @@ export function CtaSection() {
     return "";
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextError = validate(contactValue);
     setError(nextError);
+    setSubmitState("idle");
+    setSubmitMessage("");
+    if (nextError) {
+      return;
+    }
+    setSubmitState("submitting");
+
+    try {
+      const response = await fetch("/api/cta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: nameValue.trim() || null,
+          contact: contactValue.trim(),
+          source: "landing-cta",
+        }),
+      });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        setSubmitState("error");
+        setSubmitMessage(payload?.message || "提交失败，请稍后再试");
+        return;
+      }
+      setSubmitState("success");
+      setSubmitMessage("已提交，我们会尽快联系您。");
+      setNameValue("");
+      setContactValue("");
+      setError("");
+    } catch {
+      setSubmitState("error");
+      setSubmitMessage("提交失败，请稍后再试");
+    }
   };
   // 动画注释:
   // - 入口: 卡片淡入 + CTA 按钮轻微上浮并出现
@@ -74,11 +109,29 @@ export function CtaSection() {
 
             <form
               onSubmit={handleSubmit}
-              className="mt-10 grid gap-4 rounded-2xl border border-white/12 bg-white/3 p-4 sm:p-5 backdrop-blur"
+              className="mt-10 grid gap-5 rounded-2xl border border-white/12 bg-white/4 p-5 sm:p-6 backdrop-blur shadow-[0_10px_40px_rgba(0,0,0,0.25)]"
             >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label className="flex-1" htmlFor="cta-contact">
-                  <span className="sr-only">邮箱或手机号</span>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-2" htmlFor="cta-name">
+                  <span className="text-xs font-medium text-white/70">姓名（选填）</span>
+                  <input
+                    id="cta-name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="怎么称呼您"
+                    value={nameValue}
+                    onChange={(event) => {
+                      setNameValue(event.target.value);
+                      if (submitState !== "idle") {
+                        setSubmitState("idle");
+                        setSubmitMessage("");
+                      }
+                    }}
+                    className="h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-cyan-300/70 focus:ring-2 focus:ring-indigo-400/25"
+                  />
+                </label>
+                <label className="flex flex-col gap-2" htmlFor="cta-contact">
+                  <span className="text-xs font-medium text-white/70">邮箱或手机号</span>
                   <input
                     id="cta-contact"
                     type="text"
@@ -92,22 +145,37 @@ export function CtaSection() {
                       if (error) {
                         setError(validate(nextValue));
                       }
+                      if (submitState !== "idle") {
+                        setSubmitState("idle");
+                        setSubmitMessage("");
+                      }
                     }}
                     onBlur={() => setError(validate(contactValue))}
-                    className="h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white outline-none transition focus:border-cyan-300/70 focus:ring-2 focus:ring-indigo-400/25"
+                    className="h-12 w-full rounded-xl border border-white/15 bg-white/5 px-4 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-cyan-300/70 focus:ring-2 focus:ring-indigo-400/25"
                   />
                 </label>
-                <button
-                  type="submit"
-                  className="h-12 shrink-0 rounded-xl bg-linear-to-r from-cyan-300 via-indigo-300 to-purple-400 px-6 text-sm font-semibold text-slate-950 shadow-[0_12px_40px_rgba(34,211,238,0.22)] transition hover:brightness-105"
-                >
-                  获取演示
-                </button>
               </div>
-              <div className="flex flex-col gap-2 text-xs sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="submit"
+                disabled={submitState === "submitting"}
+                className="h-12 w-full rounded-xl bg-linear-to-r from-cyan-300 via-indigo-300 to-purple-400 px-6 text-sm font-semibold text-slate-950 shadow-[0_12px_40px_rgba(34,211,238,0.22)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/60 disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                {submitState === "submitting" ? "提交中..." : "获取演示"}
+              </button>
+              <div className="flex flex-col gap-2 border-t border-white/10 pt-3 text-xs sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-white/60">仅用于联系，不会公开或骚扰。</p>
-                <p className={`text-right text-xs ${error ? "text-rose-300" : "text-white/60"}`}>
-                  {error || "支持邮箱或手机号格式"}
+                <p
+                  className={`text-right text-xs ${
+                    submitState === "success"
+                      ? "text-emerald-300"
+                      : submitState === "error" || error
+                        ? "text-rose-300"
+                        : "text-white/60"
+                  }`}
+                >
+                  {submitState === "success" || submitState === "error"
+                    ? submitMessage
+                    : error || "支持邮箱或手机号格式"}
                 </p>
               </div>
             </form>
