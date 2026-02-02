@@ -111,7 +111,7 @@ export default function Footer() {
           <div className="md:col-span-3 text-center md:text-left">
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/50 mb-4">联系我们</h3>
             <div className="space-y-2 text-sm text-white/45">
-              <p>上海市徐汇区田林路487号27号楼1层49工位</p>
+              <p>上海市徐汇区田林路487号27号楼1层</p>
               <p>contact@zingnex.com</p>
               {/* <p>+86 10 1234 5678</p> */}
             </div>
