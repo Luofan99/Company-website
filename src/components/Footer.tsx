@@ -139,7 +139,7 @@ export default function Footer() {
               </a>
             </div>
           </div>
-          <div className="mt-3 text-center md:text-left text-white/25 text-xs">京ICP备12345678号</div>
+          <div className="mt-3 text-center md:text-left text-white/25 text-xs">沪ICP备2026002290号-1</div>
         </div>
       </div>
     </footer>
