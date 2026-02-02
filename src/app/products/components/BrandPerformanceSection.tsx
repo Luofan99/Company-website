@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import ReactECharts from "echarts-for-react";
 
@@ -52,6 +52,38 @@ const NEGATIVE_WORDS = [
   { name: "投诉", value: 5 },
 ];
 
+const clampNumber = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+const hashString = (input: string) => {
+  let hash = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    hash = Math.imul(31, hash) + input.charCodeAt(i);
+  }
+  return hash >>> 0;
+};
+
+const createSeededRng = (seed: number) => {
+  let t = seed + 0x6d2b79f5;
+  return () => {
+    t += 0x6d2b79f5;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+const buildRadarValues = (voiceIndex: number | undefined, seedLabel: string) => {
+  const safeVoiceIndex = Math.max(0, voiceIndex ?? 0);
+  const normalized = voiceIndex === undefined ? 0.55 : Math.min(1, Math.log10(safeVoiceIndex + 1) / 4);
+  const base = 45 + normalized * 45;
+  const rng = createSeededRng(hashString(`${seedLabel}-${safeVoiceIndex}`));
+
+  return Array.from({ length: 6 }, () => {
+    const jitter = (rng() - 0.5) * 18;
+    return Math.round(clampNumber(base + jitter, 35, 98));
+  });
+};
+
 const makeWordCloudOption = (words: Array<{ name: string; value: number }>, palette: string[]) => ({
   backgroundColor: "transparent",
   tooltip: { show: false },
@@ -80,30 +112,46 @@ const makeWordCloudOption = (words: Array<{ name: string; value: number }>, pale
 });
 
 export default function BrandPerformanceSection({ brand, voiceRankData, brandInsights }: BrandPerformanceSectionProps) {
+  const [wordCloudReady, setWordCloudReady] = useState(false);
+
   useEffect(() => {
-    void import("echarts-wordcloud");
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    void import("echarts-wordcloud").then(() => {
+      setWordCloudReady(true);
+    });
   }, []);
 
   const currentBrand = useMemo(() => voiceRankData.find((item) => item.brand === brand), [brand, voiceRankData]);
   const formatPercent = (value?: number) => (value === undefined ? "--" : `${(value * 100).toFixed(1)}%`);
   const formatNumber = (value?: number, digits = 2) => (value === undefined ? "--" : value.toFixed(digits));
+  const radarValues = useMemo(
+    () => buildRadarValues(currentBrand?.voiceIndex, brand),
+    [brand, currentBrand?.voiceIndex]
+  );
 
   const radarOption = useMemo(
     () => ({
       backgroundColor: "transparent",
       radar: {
         indicator: [
-          { name: "品牌认知", max: 100 },
-          { name: "用户偏好", max: 100 },
-          { name: "转化效率", max: 100 },
-          { name: "口碑质量", max: 100 },
-          { name: "内容表现", max: 100 },
-          { name: "渠道覆盖", max: 100 },
+          { name: "首位率\nFirst Rank", max: 100 },
+          { name: "提及率\nMention Rate", max: 100 },
+          { name: "品牌存在度\nBrand Presence", max: 100 },
+          { name: "品牌相关性\nBrand Relatedness", max: 100 },
+          { name: "品牌差异性指数\nBrand Differentiation", max: 100 },
+          { name: "品牌声誉指数\nBrand Reputation", max: 100 },
         ],
         splitNumber: 4,
+        radius: "58%",
+        center: ["50%", "52%"],
+        axisNameGap: 12,
         axisName: {
           color: "rgba(255,255,255,0.55)",
           fontSize: 11,
+          lineHeight: 14,
         },
         splitLine: {
           lineStyle: {
@@ -131,7 +179,7 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
           type: "radar",
           data: [
             {
-              value: [86, 72, 78, 81, 69, 74],
+              value: radarValues,
               name: `${brand}强度`,
               areaStyle: {
                 color: "rgba(34, 211, 238, 0.2)",
@@ -148,7 +196,7 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
         },
       ],
     }),
-    [brand]
+    [brand, radarValues]
   );
 
   const positiveWords =
@@ -243,7 +291,7 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
           <div className="relative">
             <div className="flex items-center gap-2 text-sm text-white/50 mb-4">
               <span className="h-1.5 w-1.5 rounded-full bg-indigo-400/60" />
-              品牌强度分数
+              BASS品牌强度分数
             </div>
             <div className="rounded-xl border border-white/8 bg-black/30 p-2">
               <ReactECharts option={radarOption} style={{ height: 260 }} />
@@ -265,14 +313,22 @@ export default function BrandPerformanceSection({ brand, voiceRankData, brandIns
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   正向关键词
                 </div>
-                <ReactECharts option={positiveWordOption} style={{ height: 220 }} />
+                {wordCloudReady ? (
+                  <ReactECharts option={positiveWordOption} style={{ height: 220 }} />
+                ) : (
+                  <div className="h-55" />
+                )}
               </div>
               <div className="rounded-xl border border-white/8 bg-black/30 p-3">
                 <div className="flex items-center gap-2 text-xs text-rose-400 px-1 pb-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
                   负向关键词
                 </div>
-                <ReactECharts option={negativeWordOption} style={{ height: 220 }} />
+                {wordCloudReady ? (
+                  <ReactECharts option={negativeWordOption} style={{ height: 220 }} />
+                ) : (
+                  <div className="h-55" />
+                )}
               </div>
             </div>
           </div>

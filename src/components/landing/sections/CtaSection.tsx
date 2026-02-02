@@ -11,6 +11,7 @@ export function CtaSection() {
   const [error, setError] = useState("");
   const [submitState, setSubmitState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [submitMessage, setSubmitMessage] = useState("");
+  const apiUrl = process.env.NEXT_PUBLIC_CTA_API_URL;
 
   const validate = (value: string) => {
     if (!value.trim()) {
@@ -31,10 +32,15 @@ export function CtaSection() {
     if (nextError) {
       return;
     }
+    if (!apiUrl) {
+      setSubmitState("error");
+      setSubmitMessage("服务暂不可用，请稍后再试");
+      return;
+    }
     setSubmitState("submitting");
 
     try {
-      const response = await fetch("/api/cta", {
+      const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
