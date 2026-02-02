@@ -156,22 +156,23 @@ const toRate = (value?: number) => (value === undefined ? undefined : value / 10
 const buildPlatformDataset = (platform: PlatformKey): ZingLensDataset => {
   const platformTotals = baijiuMultiPlatformData.meta.platformTotals?.[platform];
   const brands: ZingLensBrand[] = baijiuMultiPlatformData.brands
-    .map((item) => {
+    .flatMap((item) => {
       const platformData = item.platforms?.[platform];
-      if (!platformData) return undefined;
-      return {
-        rank: platformData.rank,
-        brand: item.brand,
-        voiceScore: platformData.mentionCountLog10 ?? platformData.mentionCount,
-        mentionCount: platformData.mentionCount,
-        mentionRate: toRate(platformData.mentionRate),
-        firstRankRate: toRate(platformData.firstRankRate),
-        positiveRate: toRate(platformData.positiveRate),
-        negativeRate: toRate(platformData.negativeRate),
-        keywords: platformData.keywords,
-      };
+      if (!platformData) return [];
+      return [
+        {
+          rank: platformData.rank,
+          brand: item.brand,
+          voiceScore: platformData.mentionCountLog10 ?? platformData.mentionCount,
+          mentionCount: platformData.mentionCount,
+          mentionRate: toRate(platformData.mentionRate),
+          firstRankRate: toRate(platformData.firstRankRate),
+          positiveRate: toRate(platformData.positiveRate),
+          negativeRate: toRate(platformData.negativeRate),
+          keywords: platformData.keywords,
+        },
+      ];
     })
-    .filter((item): item is ZingLensBrand => Boolean(item))
     .sort((a, b) => a.rank - b.rank);
 
   return {
