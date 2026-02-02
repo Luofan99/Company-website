@@ -113,7 +113,7 @@ export default function Footer() {
             <div className="space-y-2 text-sm text-white/45">
               <p>上海市徐汇区田林路487号27号楼1层49工位</p>
               <p>contact@zingnex.com</p>
-              <p>+86 10 1234 5678</p>
+              {/* <p>+86 10 1234 5678</p> */}
             </div>
             <div className="mt-5">
               {/* <button className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-200 hover:bg-cyan-500/20 transition-colors">
