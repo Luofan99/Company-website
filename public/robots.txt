@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 如果有后台 / 私有页面
+Disallow:
+
+# Sitemap 地址
+Sitemap: https://www.zingnex.com/sitemap.xml
