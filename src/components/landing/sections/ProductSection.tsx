@@ -90,6 +90,7 @@ const PRODUCT_LINES: Array<{
 export function ProductSection() {
   return (
     <section
+      id="product"
       data-product
       data-section="product"
       data-anim="product"

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "响指智能 - GEO搜索排名优化专家",
+  title: "响指智能 - 让品牌被AI理解、记忆与推荐",
   description:
     "专业的 GEO (Generative Engine Optimization) 服务商，助您在 DeepSeek、豆包、腾讯元宝等 AI 搜索引擎中抢占首位推荐。",
 };

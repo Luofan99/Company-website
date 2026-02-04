@@ -58,24 +58,24 @@ export default function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-white/50 mb-4">产品矩阵</h3>
             <ul className="space-y-2 text-sm text-white/45">
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <Link href="/#product" className="hover:text-cyan-300 transition-colors">
                   ZingPulse
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/products" className="hover:text-cyan-300 transition-colors">
+                <Link href="/products" className="hover:text-cyan-300 transition-colors">
                   ZingLens
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <Link href="/#product" className="hover:text-cyan-300 transition-colors">
                   ZingWorks
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <Link href="/#product" className="hover:text-cyan-300 transition-colors">
                   ZingHub
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -100,9 +100,9 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                {/* <a href="#" className="hover:text-cyan-300 transition-colors">
                   加入我们
-                </a>
+                </a> */}
               </li>
             </ul>
           </div>
