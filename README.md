@@ -2,7 +2,7 @@
 
 这是我在实际工作中参与并**独立完成设计 + 前端开发**的公司官网项目。整体基于 Next.js（App Router）构建，使用 Tailwind CSS 做视觉与响应式，并结合多种前端动效/组件库实现更有质感的交互与展示效果。
 
-![Uploading 57a14841fbdee3f69981be87c5a6a6e0.png…]()
+<img width="1570" height="8652" alt="57a14841fbdee3f69981be87c5a6a6e0" src="https://github.com/user-attachments/assets/2011491a-6369-4bab-ab95-eaafcf692236" />
 
 ## 技术栈
 
