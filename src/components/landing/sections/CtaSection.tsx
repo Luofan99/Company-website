@@ -112,8 +112,19 @@ export function CtaSection() {
             <p className="mt-3 text-base sm:text-lg text-white/75 max-w-2xl">
               留下联系方式，我们将在 24 小时内为您提供专属演示服务。
             </p>
-
-            <form
+            <div className="mt-8 rounded-2xl border border-white/12 bg-slate-950/40 p-3 sm:p-4 backdrop-blur shadow-[0_16px_70px_rgba(0,0,0,0.35)]">
+              <div className="relative mt-3 overflow-hidden rounded-xl border border-white/10 bg-white/3">
+                <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(10,15,29,0.15)_0%,rgba(10,15,29,0.0)_18%,rgba(10,15,29,0.0)_82%,rgba(10,15,29,0.25)_100%)]" />
+                <iframe
+                  title="预约演示表单"
+                  src="https://vhiupgeqsr.feishu.cn/share/base/form/shrcnRHRLovZgDGvPJVC21y6qde"
+                  className="w-full h-130 border-0"
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <p className="mt-3 text-xs text-white/55">提交后我们会在 24 小时内联系您，信息仅用于演示安排。</p>
+            </div>
+            {/* <form
               onSubmit={handleSubmit}
               className="mt-10 grid gap-5 rounded-2xl border border-white/12 bg-white/4 p-5 sm:p-6 backdrop-blur shadow-[0_10px_40px_rgba(0,0,0,0.25)]"
             >
@@ -184,7 +195,7 @@ export function CtaSection() {
                     : error || "支持邮箱或手机号格式"}
                 </p>
               </div>
-            </form>
+            </form> */}
           </div>
         </div>
       </div>

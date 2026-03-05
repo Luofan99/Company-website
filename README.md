@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Company Website｜公司官网
 
-## Getting Started
+这是我在实际工作中参与并**独立完成设计 + 前端开发**的公司官网项目。整体基于 Next.js（App Router）构建，使用 Tailwind CSS 做视觉与响应式，并结合多种前端动效/组件库实现更有质感的交互与展示效果。
 
-First, run the development server:
+## 技术栈
+
+- **框架**：Next.js、React
+- **样式**：Tailwind CSS
+- **动效**：Framer Motion、GSAP
+- **组件/交互**：Radix UI
+- **图表/可视化**：ECharts、Recharts
+
+## 项目亮点（部分）
+
+- **Landing 页面动效与氛围**：渐变/光晕/网格等背景体系，配合滚动与交互动效提升质感
+- **模块化页面结构**：按 section 拆分组件，便于后续迭代与内容替换
+- **响应式布局**：覆盖常见移动端/桌面端断点
+- **演示预约/线索收集**：在 CTA 区域集成表单（便于快速承接转化）
+
+## 本地开发
+
+安装依赖：
+
+```bash
+npm install
+```
+
+启动开发环境：
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器打开 `http://localhost:3000`。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 构建与运行
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 截图 / 预览
 
-To learn more about Next.js, take a look at the following resources:
+你可以在这里补充页面截图或录屏（建议放在 `docs/` 目录）：
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 首页（Hero + 动效）
+- 产品能力 / 解决方案
+- 案例 / 数据展示
+- CTA 预约演示
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 说明
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+该仓库用于展示与复盘实际项目的设计与实现方式；如涉及公司素材/文案/标识，请在对外使用前自行替换为可公开内容。
